@@ -1,0 +1,121 @@
+# Survey definition: the only file to edit when you rerun the study for another market.
+# All pipeline steps read their seeds, areas and classification rules from here.
+
+[survey]
+name = "Tay Ninh & Long An - local search demand, Dec 2026"
+snapshot_date = "2026-12-12"
+language = "vi"
+country = "vn"
+
+# Areas compared in the study. `suffix` is the place name appended to every Maps / Search query;
+# `label` is how the area appears in every output file and dashboard.
+[[areas]]
+suffix = "tây ninh"
+label = "Tay Ninh (old)"
+trends_geo = "VN-37"
+
+[[areas]]
+suffix = "long an"
+label = "Long An (old)"
+trends_geo = "VN-41"
+
+# District / town names that local buyers add to a query (used by Autocomplete collection and
+# to keep only genuinely local phrases).
+[places]
+names = ["tây ninh", "long an", "tân an", "trảng bàng", "hòa thành", "gò dầu", "đức hòa", "bến lức"]
+# Autocomplete matches that contain a place name by accident (other provinces, brands).
+false_matches = ["long xuyên", "long beach", "long anh", "tân anh", "đà nẵng", "an giang"]
+
+# ---------------------------------------------------------------------------------------------
+# Industries. The order matters for keyword classification: first match wins, so the broad
+# "General Printing" rule (any keyword containing "in") must stay last.
+# ---------------------------------------------------------------------------------------------
+[[industries]]
+name = "Wood Furniture"
+keyword_rules = ["gỗ", "nội thất", "tủ", "giường", "xưởng mộc"]
+autocomplete_seeds = ["đồ gỗ", "nội thất", "nội thất gỗ", "tủ bếp", "bàn ghế gỗ", "giường gỗ", "tủ quần áo", "xưởng mộc"]
+trends_seeds = ["nội thất", "đồ gỗ", "tủ bếp", "bàn ghế", "tủ quần áo", "giường"]
+trends_benchmark = "nội thất"
+services = ["nội thất gỗ", "tủ bếp", "xưởng mộc", "đồ gỗ"]
+maps_category_ok = ["nội thất", "gỗ", "mộc", "xưởng cưa", "nhà bếp", "đồ gia dụng"]
+name_ok = ["gỗ", "nội thất", "mộc", "tủ", "bếp", "furniture"]
+
+[[industries]]
+name = "Packaging Printing"
+keyword_rules = ["bao bì", "carton", "hộp giấy", "túi giấy"]
+autocomplete_seeds = ["in bao bì", "in hộp giấy", "thùng carton", "in túi giấy", "in tem nhãn", "in decal"]
+trends_seeds = ["bao bì", "in bao bì", "thùng carton", "hộp giấy", "túi giấy"]
+trends_benchmark = "bao bì"
+services = ["in bao bì", "thùng carton"]
+maps_category_ok = ["đóng gói", "bao bì", "giấy", "túi", "thùng chứa", "in ấn", "nhựa", "đề can"]
+name_ok = ["bao bì", "carton", "thùng", "giấy", "packaging", "túi", "hộp"]
+
+[[industries]]
+name = "Corporate Gifts"
+keyword_rules = ["quà", "nón", "mũ", "bút", "viết", "sổ tay", "in ly", "đồng phục", "lịch tết"]
+autocomplete_seeds = ["quà tặng doanh nghiệp", "in nón", "in mũ", "in bút", "in viết", "in sổ", "in sổ tay", "in ly", "in áo đồng phục"]
+trends_seeds = ["quà tặng", "quà tết", "sổ tay", "in nón", "in áo"]
+trends_benchmark = "quà tặng doanh nghiệp"
+services = ["quà tặng doanh nghiệp", "in nón", "in sổ tay"]
+maps_category_ok = ["quà tặng", "mũ", "in ấn", "quần áo", "đồng phục", "quảng cáo", "túi xách", "văn phòng phẩm"]
+name_ok = ["quà", "nón", "mũ", "đồng phục", "in ", "gift", "sổ"]
+
+[[industries]]
+name = "Signage & Advertising"
+keyword_rules = ["bảng", "banner", "bạt", "backdrop", "hộp đèn", "chữ nổi", "decal"]
+autocomplete_seeds = ["làm bảng hiệu", "bảng hiệu", "bảng quảng cáo", "in banner", "in bạt", "backdrop", "chữ nổi", "hộp đèn"]
+trends_seeds = ["bảng hiệu", "bảng quảng cáo", "in banner", "in bạt", "backdrop", "decal"]
+trends_benchmark = "bảng hiệu"
+services = ["làm bảng hiệu", "bảng quảng cáo", "in banner", "backdrop sự kiện", "backdrop", "in decal"]
+maps_category_ok = ["quảng cáo", "biển hiệu", "bảng hiệu", "in ấn", "biểu ngữ", "nê-ông", "đề can", "dán xe", "in kỹ thuật số", "sự kiện", "thiết kế đồ họa", "cưới"]
+name_ok = ["quảng cáo", "bảng hiệu", "biển", "decal", "backdrop", "in ", "led", "sự kiện"]
+
+[[industries]]
+name = "General Printing"
+keyword_rules = ["in"]
+autocomplete_seeds = ["in menu", "in card visit", "in tờ rơi", "in ấn", "in lịch tết"]
+trends_seeds = ["in ấn", "in menu"]
+trends_benchmark = "in ấn"
+services = ["in ấn", "in menu"]
+maps_category_ok = ["in ấn", "in kỹ thuật số", "đặt in", "giấy mời", "phô-tô", "quảng cáo", "thiết kế đồ họa", "máy in", "biển hiệu", "văn phòng phẩm"]
+name_ok = ["in ", "in ấn", "nhà in", "quảng cáo", "print"]
+
+# ---------------------------------------------------------------------------------------------
+# Google Maps relevance: categories too generic to prove relevance on their own. For these the
+# business name must contain an industry word.
+# ---------------------------------------------------------------------------------------------
+[maps]
+generic_categories = ["", "Văn phòng công ty", "Nhà sản xuất", "Cửa hàng", "Công ty", "Mở cả ngày", "Cửa hàng bán buôn",
+                      "Cửa hàng tổng hợp", "Trụ sở tổng công ty", "Dịch vụ doanh nghiệp tới doanh nghiệp", "Nhà kho"]
+excluded_name_words = ["đặc sản"]  # specialty-food gift shops are not corporate-gift suppliers
+
+# Google Search: domains that are platforms or directories, not a local supplier's own site.
+[serp.platforms]
+"facebook.com" = "Social"
+"instagram.com" = "Social"
+"tiktok.com" = "Social"
+"youtube.com" = "Social"
+"shopee.vn" = "Marketplace"
+"lazada.vn" = "Marketplace"
+"tiki.vn" = "Marketplace"
+"trangvangvietnam.com" = "Directory"
+"yellowpages.vn" = "Directory"
+"masothue.com" = "Directory"
+"hosocongty.vn" = "Directory"
+"infodoanhnghiep.com" = "Directory"
+"thuvienphapluat.vn" = "Directory"
+"vi.wikipedia.org" = "Info"
+"baolongan.vn" = "News"
+"baotayninh.vn" = "News"
+
+# Websites owned by the client. Their prices are the client's own list prices, so they are kept
+# out of the competitor benchmark.
+[client]
+owned_domains = ["noithattayninh.vn"]
+
+# ---------------------------------------------------------------------------------------------
+# Opportunity matrix: transparent, rule-based prioritisation (see docs/06_decision_log.md, D-07).
+# ---------------------------------------------------------------------------------------------
+[opportunity]
+gap_threshold = 0.60          # share of Maps results that are out-of-province suppliers
+# demand threshold = median industry demand (computed), so the rule adapts to any market

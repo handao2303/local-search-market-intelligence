@@ -1,0 +1,20 @@
+# Confidential client data: never commit (see docs/06_decision_log.md, D-06)
+data/internal/
+tableau/internal/
+report/internal/
+
+# Tableau workbooks may embed extracts of internal data
+*.twbx
+*.hyper
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
