@@ -17,7 +17,7 @@ sys.path.insert(0, str(PIPELINE))
 
 COLLECT = ["collect_autocomplete", "collect_trends_related", "collect_trends_timeseries"]
 BUILD = ["process_keyword_planner", "process_maps", "process_serp", "build_price_reference",
-         "build_tableau_extracts", "build_opportunity_matrix"]
+         "build_tableau_extracts", "build_opportunity_matrix", "build_readme_charts"]
 
 
 def main() -> None:

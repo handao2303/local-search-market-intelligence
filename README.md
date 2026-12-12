@@ -1,123 +1,186 @@
-# Local Search Market Intelligence: Tay Ninh & Long An, Vietnam
+<div align="center">
 
-> **Where should a regional print, signage and furniture business compete after its province doubled in size?**
-> An end-to-end business analysis: from a manager's three questions to a ranked, rule-based answer, built only on public Google data and fully reproducible with one command.
+# Local Search Market Intelligence
+### Tay Ninh & Long An, Vietnam
 
-![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Dependencies](https://img.shields.io/badge/dependencies-standard%20library%20only-brightgreen) ![Tests](https://img.shields.io/badge/acceptance%20tests-10-success) ![Snapshot](https://img.shields.io/badge/data%20snapshot-12%20Dec%202026-lightgrey)
+**Where should a regional print, signage and furniture business compete after its province doubled in size?**
 
----
+An end-to-end business analysis: from a manager's three questions to a ranked, rule-based answer.<br/>
+Public Google data only · one command to reproduce · ready to rerun for a new market.
+
+[![pipeline](https://github.com/handao2303/local-search-market-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/handao2303/local-search-market-intelligence/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Dependencies](https://img.shields.io/badge/dependencies-standard%20library%20only-brightgreen)
+![Snapshot](https://img.shields.io/badge/data%20snapshot-12%20Dec%202026-lightgrey)
+
+[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/headline-dark.svg">
+  <img alt="9 of the 16 most-searched keywords are furniture terms; 81% of Google Maps results for corporate gifts in Long An are out-of-province suppliers; 1 ad across 28 Google result pages; top cost per click 55.5K VND" src="docs/img/headline-light.svg" width="100%">
+</picture>
 
 ## The problem
 
-In 2025 Vietnam merged the provinces of Tay Ninh and Long An. For a small business in Tay Ninh selling **wood furniture, packaging, corporate gifts, printing and signage**, the market doubled overnight. Long An adds industrial zones and the corridor to Ho Chi Minh City, but management had **no data** on what buyers there search for, what they pay, or who already serves them. Budget decisions were being made from the questions that happened to arrive in the inbox.
+In 2025 Vietnam merged the provinces of **Tay Ninh** and **Long An**. For a small business in Tay Ninh selling wood furniture, packaging, corporate gifts, printing and signage, the home market **doubled overnight**. Long An brings industrial zones and the corridor to Ho Chi Minh City, but management had **no data** on what buyers there search for, what they pay, or who already serves them. Budget decisions were being made from the questions that happened to arrive in the inbox.
 
-The manager asked three questions:
-
-| | Business question |
-|---|---|
-| **BQ1** | What do people search for, and when? |
-| **BQ2** | What are the prices? |
-| **BQ3** | Which businesses does Google return? |
-
-The decision behind them is: **in which product × area should we compete first, and through which channel?**
+| | The manager's questions | What it decides |
+|---|---|---|
+| **BQ1** | What do people search for, and when? | Which products to push, which words to use, when to launch |
+| **BQ2** | What are the prices? | Whether quotes are competitive |
+| **BQ3** | Which businesses does Google return? | Who to benchmark against, how hard each market is |
+| **DQ** | **In which product × area should we compete first, and through which channel?** | **Where the next quarter's budget goes** |
 
 ## The answer
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/opportunity-dark.svg">
+  <img alt="Scatter of 10 industry-area cells: furniture, signage and corporate gifts in Long An sit in the Enter-now quadrant (supply gap at least 60% and demand at least the median); packaging in both areas has a high gap but lower demand" src="docs/img/opportunity-light.svg" width="100%">
+</picture>
+
 | Priority | Where | Why |
 |---|---|---|
-| **1 · Enter now** | **Wood furniture · Long An** | Largest demand (9 of the 16 most-searched keywords are furniture); 61 % of Google Maps results send buyers out of the province |
-| **1 · Enter now** | **Signage · Long An** | 70 % of Maps results are out-of-province suppliers; one strong local player (≈ 39 reviews) |
-| **1 · Enter now** | **Corporate gifts · Long An** | 81 % out-of-province; the highest-value clicks of the study (`in lịch tết` ≈ 55K VND/click) |
-| 2 · Build presence | Packaging · both areas | 64–75 % gap, B2B demand led by `thùng carton` (#1 keyword) |
-| 3 · Differentiate | Furniture, signage, gifts · Tay Ninh | Demand is high but already served locally |
+| 🟦 **1 · Enter now** | **Wood furniture · Long An** | Biggest demand (9 of the 16 most-searched keywords); 61% of Maps results send buyers out of the province |
+| 🟦 **1 · Enter now** | **Signage · Long An** | 70% of Maps results are out-of-province; only one strong local player (39 reviews) |
+| 🟦 **1 · Enter now** | **Corporate gifts · Long An** | 81% out-of-province; the most valuable clicks of the study (`in lịch tết` ≈ 55.5K VND/click) |
+| 🟧 2 · Build presence | Packaging · both areas | 64–75% gap; B2B demand led by `thùng carton`, the #1 keyword |
+| ⬜ 3 · Differentiate | Furniture, signage, gifts · Tay Ninh | High demand, but already served locally |
 
-**How:**
-- **Google Maps profiles and district landing pages first, ads second.** Paid competition is almost absent: 1 ad across 28 result pages.
-- **Time campaigns to the peaks:** furniture in Oct and Mar, signage in Nov–Dec, packaging Sep–Dec.
+> **How:** Google Maps profiles and district landing pages first, ads second, because paid competition is almost absent (1 ad across 28 result pages). Time each campaign to its peak. The full findings, price benchmarks and **90-day plan with KPIs** are in [docs/05_findings_and_recommendations.md](docs/05_findings_and_recommendations.md).
 
-The full findings, price benchmarks and 90-day plan are in **[docs/05_findings_and_recommendations.md](docs/05_findings_and_recommendations.md)**.
+## The evidence
 
-## Approach
+### BQ1 · Demand is concentrated in furniture
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/demand-dark.svg">
+  <img alt="Bar chart: of the 16 keywords searched 100 to 1,000 times a month, 9 are furniture, 3 signage, 2 corporate gifts, 1 packaging, 1 general printing" src="docs/img/demand-light.svg" width="100%">
+</picture>
+
+Buyers also type the **district**, not only the province: `in ấn bến lức`, `bảng hiệu tân an`, `in ấn đức hòa`. Pages and Maps profiles must name the districts.
+
+### BQ1 · Each industry has its own season
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/seasonality-dark.svg">
+  <img alt="Small multiples of monthly search interest indexed to each industry's average: furniture peaks in October, signage in December, packaging and general printing in November" src="docs/img/seasonality-light.svg" width="100%">
+</picture>
+
+Campaign calendar: **Aug** packaging · **Sep** furniture and Tết gifts · **Oct** signage · **Feb** furniture and signage.
+
+### BQ3 · Long An buyers are sent out of the province
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/supply-gap-dark.svg">
+  <img alt="Grouped bars: share of Google Maps results outside the searched province. Long An: corporate gifts 81%, signage 70%, packaging 64%, furniture 61%, general printing 41%. Tay Ninh: 12%, 34%, 74%, 21%, 5%" src="docs/img/supply-gap-light.svg" width="100%">
+</picture>
+
+When Google cannot find enough relevant local businesses, it fills the list with Ho Chi Minh City suppliers. In Long An this happens for 4 of the 5 industries. Most Maps leaders have **fewer than 40 reviews**, so the bar for entering is low.
+
+### BQ2 · Prices
+
+60 published price points, each with a source URL ([tableau/price_reference_local.csv](tableau/price_reference_local.csv)). Examples:
+- Hiflex signboards cost 250–350K VND/m² locally, against 550–750K from Ho Chi Minh City sellers targeting Long An.
+- Aluminium signboards with raised letters cost 1.0–3.5M VND/m².
+
+**No supplier based in Long An publishes prices online**, so a clear price list is itself a differentiator.
+
+## How it was done
 
 ```mermaid
 flowchart LR
-    Q[Manager's 3 questions] --> BC[Business case<br/>stakeholders, scope,<br/>success criteria]
+    Q[Manager's<br/>3 questions] --> BC[Business case<br/>& scope]
     BC --> RT[Requirements &<br/>traceability]
     RT --> C{Collect}
     C -->|browser protocol| KP[Keyword Planner<br/>53 keywords]
     C -->|browser protocol| GM[Google Maps<br/>1,293 results]
-    C -->|browser protocol| GS[Google Search<br/>28 result pages]
+    C -->|browser protocol| GS[Google Search<br/>28 pages]
     C -->|script| AC[Autocomplete<br/>541 phrases]
-    C -->|script| GT[Google Trends<br/>5 years + related]
-    C -->|manual, with URL| PR[Prices<br/>60 rows]
+    C -->|script| GT[Google Trends<br/>5 years]
+    C -->|manual + URL| PR[Prices<br/>60 rows]
     KP & GM & GS & AC & GT & PR --> P[Process &<br/>classify]
-    P --> M[Metrics<br/>demand · supply gap ·<br/>visibility · intent]
-    M --> O[Opportunity matrix<br/>rule D-07]
-    O --> D[Tableau dashboards<br/>+ 90-day plan]
+    P --> M[Metrics]
+    M --> O[Opportunity<br/>matrix]
+    O --> D[Dashboards &<br/>90-day plan]
 ```
-
-| BA artefact | File |
-|---|---|
-| Business case: context, problem, stakeholders, scope, success criteria | [docs/01_business_case.md](docs/01_business_case.md) |
-| Requirements and traceability (question → metric → source → output → dashboard) | [docs/02_requirements_traceability.md](docs/02_requirements_traceability.md) |
-| Methodology, collection protocol, definitions, limitations | [docs/03_methodology.md](docs/03_methodology.md) |
-| Data dictionary (raw → processed → dashboard) | [docs/04_data_dictionary.md](docs/04_data_dictionary.md) |
-| Findings and recommendations, 90-day plan with KPIs | [docs/05_findings_and_recommendations.md](docs/05_findings_and_recommendations.md) |
-| Decision log: analytical choices, alternatives, open decisions | [docs/06_decision_log.md](docs/06_decision_log.md) |
-| Playbook to rerun the study for a new market (phase 2: Cambodian border) | [docs/07_replicate_for_a_new_market.md](docs/07_replicate_for_a_new_market.md) |
-
-## Key metrics
 
 | Metric | Definition | Answers |
 |---|---|---|
-| **Demand index** | Sum of Keyword Planner volume-band upper bounds per industry, with the top-of-page bid as commercial value | BQ1 |
+| **Demand index** | Sum of Keyword Planner volume-band upper bounds per industry; top-of-page bid as commercial value | BQ1 |
 | **Search intent** | Autocomplete phrases classified as price / where-to-buy / brand / product | BQ1 |
 | **Seasonality** | 5-year mean Google Trends index per calendar month | BQ1 |
 | **Supply gap** | Share of Google Maps results located outside the searched province | BQ3 → DQ |
 | **Visibility score** | Σ(1/rank) ÷ queries × 100 per business (100 = #1 on every query) | BQ3 |
-| **Opportunity priority** | Supply gap ≥ 60 % × demand ≥ median gives 4 tiers | DQ |
+| **Opportunity priority** | Supply gap ≥ 60% and demand ≥ median → 4 tiers ([D-07](docs/06_decision_log.md)) | DQ |
+
+## BA artefacts
+
+| | Artefact | What's inside |
+|---|---|---|
+| 📋 | [Business case](docs/01_business_case.md) | Context, problem statement, stakeholders, scope, success criteria, constraints |
+| 🔗 | [Requirements & traceability](docs/02_requirements_traceability.md) | Question → requirement → metric → source → pipeline step → output → dashboard |
+| 🔬 | [Methodology](docs/03_methodology.md) | Sources, collection protocol, definitions, sensitivity check, limitations |
+| 📖 | [Data dictionary](docs/04_data_dictionary.md) | Raw → processed → dashboard layers, field meanings, glossary |
+| 🎯 | [Findings & recommendations](docs/05_findings_and_recommendations.md) | Answers to every question, opportunity matrix, 90-day plan with KPIs |
+| ⚖️ | [Decision log](docs/06_decision_log.md) | 9 analytical decisions with alternatives and rationale; open decisions |
+| 🔁 | [Replication playbook](docs/07_replicate_for_a_new_market.md) | Rerun the study for a new market (phase 2: the Cambodian border) |
 
 ## Run it
 
-Requires Python 3.11+ and nothing else (standard library only).
+Python 3.11+ and nothing else (standard library only).
 
 ```bash
-python run_pipeline.py              # rebuild every output from the raw snapshot (~1 s)
-python -m unittest discover tests   # 10 acceptance checks
-python run_pipeline.py --collect    # optional: re-collect Autocomplete and Trends first (~15 min, network)
+python run_pipeline.py              # rebuild every output and chart from the raw snapshot (~1 s)
+python -m unittest discover tests   # 10 acceptance checks traced to the requirements
+python run_pipeline.py --collect    # optional: re-collect Autocomplete and Trends first (~15 min)
 ```
 
-Rebuilding from `data/raw/` reproduces every published file byte for byte.
+On every push, CI rebuilds all outputs from `data/raw/`, fails if any published file changes, and runs the acceptance checks.
 
-## Repository layout
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
 config/survey.toml        the study definition: areas, industries, seeds, rules, thresholds
 pipeline/                 collect_* (network) · process_* · build_* steps, one responsibility each
 run_pipeline.py           runs the steps in order
-data/raw/                 captured snapshot (JSON from the browser protocol, price observations)
+data/raw/                 captured snapshot (browser-protocol JSON, price observations)
 data/processed/           cleaned, one row per observation
 tableau/                  dashboard-ready extracts with display column names
-docs/                     business analysis artefacts (see table above)
-tests/                    acceptance checks traced to the requirements
+docs/                     business analysis artefacts · docs/img: charts generated from the data
+tests/                    acceptance checks
 ```
+</details>
 
-## Data ethics and confidentiality
+<details>
+<summary><b>Data ethics and confidentiality</b></summary>
 
 - Only **public** information is used: Google results, published business listings and published prices. No personal data is collected.
-- Browser sources were collected manually at human pace, not scraped (decision D-08).
-- The client's internal data (customers, sales funnel, costs, margins) is used only in a private overlay. `data/internal/`, `tableau/internal/` and `report/internal/` are git-ignored, and a test checks that no public extract carries internal columns (decision D-06).
+- Browser sources were collected manually at human pace, not scraped ([D-08](docs/06_decision_log.md)).
+- The client's internal data (customers, sales funnel, costs, margins) stays in a private overlay. `data/internal/`, `tableau/internal/` and `report/internal/` are git-ignored, and a test fails if any public extract carries internal columns ([D-06](docs/06_decision_log.md)).
+</details>
 
-## Limitations
+<details>
+<summary><b>Limitations</b></summary>
 
-Keyword Planner returns volume bands and treats the merged province as one location. Maps and Search results are a one-day snapshot from one place. List prices are not transaction prices. Facebook and Zalo behaviour is out of scope for this phase. See [docs/03_methodology.md](docs/03_methodology.md#limitations) for the effect of each limitation and how it is mitigated.
+- Keyword Planner returns volume bands and treats the merged province as one location.
+- Maps and Search are a one-day snapshot taken from one place.
+- List prices are not transaction prices.
+- Facebook and Zalo are out of scope for this phase.
+
+Each limitation, its effect and its mitigation are in [docs/03_methodology.md](docs/03_methodology.md#limitations).
+</details>
 
 ## Next
 
-- **Phase 2:** the Cambodian border market, using the same pipeline and the config-only playbook in `docs/07`.
-- **Quarterly re-collection** to track whether the priority-1 supply gaps close.
-- **Social-channel phase:** Facebook and Zalo demand signals.
+- [ ] **Phase 2:** the Cambodian border market, using the same pipeline and the config-only playbook
+- [ ] Quarterly re-collection to track whether the priority-1 supply gaps close
+- [ ] Social-channel phase: Facebook and Zalo demand signals
 
 ---
 
-*Business analysis and implementation by [@handao2303](https://github.com/handao2303). Code: MIT licence. Data snapshot: public sources, compiled for research; see each row's source URL.*
+<div align="center">
+<sub>Business analysis and implementation by <a href="https://github.com/handao2303">@handao2303</a> · Code under MIT licence · Data: public sources, each price row cites its URL</sub>
+</div>

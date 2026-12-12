@@ -1,3 +1,4 @@
 # Keep data files byte-exact so the CI rebuild check is meaningful on every OS
 *.csv -text
 *.json -text
+*.svg -text

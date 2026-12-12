@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540" role="img" aria-label="Opportunity matrix" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Opportunity matrix</title>
+<rect width="880" height="540" rx="8" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" font-weight="600" fill="#191919" text-anchor="start">Opportunity matrix: local demand vs supply gap, by industry and area</text>
+<text x="24.0" y="56.0" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start">x = share of Google Maps results that are suppliers outside the searched province · y = monthly searches (sum of band upper bounds)</text>
+<line x1="84.0" y1="472.0" x2="840.0" y2="472.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="74.0" y="476.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end">0</text>
+<line x1="84.0" y1="383.0" x2="840.0" y2="383.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="74.0" y="387.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end">2,500</text>
+<line x1="84.0" y1="294.0" x2="840.0" y2="294.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="74.0" y="298.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end">5,000</text>
+<line x1="84.0" y1="205.0" x2="840.0" y2="205.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="74.0" y="209.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end">7,500</text>
+<line x1="84.0" y1="116.0" x2="840.0" y2="116.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="74.0" y="120.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="end">10,000</text>
+<text x="84.0" y="492.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle">0%</text>
+<text x="235.2" y="492.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle">20%</text>
+<text x="386.4" y="492.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle">40%</text>
+<text x="537.6" y="492.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle">60%</text>
+<text x="688.8" y="492.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle">80%</text>
+<text x="840.0" y="492.0" font-size="11.5" font-weight="400" fill="#666666" text-anchor="middle">100%</text>
+<line x1="84.0" y1="472.0" x2="840.0" y2="472.0" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
+<text x="462.0" y="512.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Out-of-province share of Google Maps results (supply gap)</text>
+<text transform="translate(26,294.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">Monthly searches</text>
+<rect x="537.6" y="116" width="302.4" height="259.2" fill="#257de0" fill-opacity="0.07"/>
+<line x1="537.6" y1="116.0" x2="537.6" y2="472.0" stroke="#c2c2c2" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="84.0" y1="375.2" x2="840.0" y2="375.2" stroke="#c2c2c2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="832.0" y="134.0" font-size="12" font-weight="700" fill="#191919" text-anchor="end">ENTER NOW</text>
+<text x="832.0" y="150.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">gap ≥ 60% and demand ≥ median</text>
+<text x="531.6" y="464.0" font-size="11" font-weight="400" fill="#666666" text-anchor="end">60% gap</text>
+<text x="531.6" y="369.2" font-size="11" font-weight="400" fill="#666666" text-anchor="end">median demand 2,720</text>
+<circle cx="543.6" cy="130.2" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="543.6" y="116.2" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">Furniture · Long An</text>
+<circle cx="614.7" cy="329.6" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="614.7" y="315.6" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">Signage · Long An</text>
+<circle cx="697.1" cy="375.2" r="7" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="697.1" y="361.2" font-size="12" font-weight="600" fill="#191919" text-anchor="middle">Corporate gifts · Long An</text>
+<circle cx="647.2" cy="418.6" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="647.2" y="404.6" font-size="12" font-weight="400" fill="#191919" text-anchor="middle">Packaging · Tay Ninh</text>
+<circle cx="564.8" cy="418.6" r="7" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<text x="564.8" y="440.6" font-size="12" font-weight="400" fill="#191919" text-anchor="middle">Packaging · Long An</text>
+<circle cx="243.5" cy="130.2" r="7" fill="#b8b8b8" stroke="#ffffff" stroke-width="2"/>
+<text x="243.5" y="116.2" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Furniture · Tay Ninh</text>
+<circle cx="341.0" cy="329.6" r="7" fill="#b8b8b8" stroke="#ffffff" stroke-width="2"/>
+<text x="341.0" y="315.6" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">Signage · Tay Ninh</text>
+<circle cx="170.9" cy="375.2" r="7" fill="#b8b8b8" stroke="#ffffff" stroke-width="2"/>
+<text x="170.9" y="361.2" font-size="12" font-weight="400" fill="#666666" text-anchor="start">Corporate gifts · Tay Ninh</text>
+<circle cx="121.8" cy="415.0" r="7" fill="#b8b8b8" stroke="#ffffff" stroke-width="2"/>
+<text x="121.8" y="401.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">General printing · Tay Ninh</text>
+<circle cx="392.4" cy="415.0" r="7" fill="#b8b8b8" stroke="#ffffff" stroke-width="2"/>
+<text x="392.4" y="401.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">General printing · Long An</text>
+<circle cx="90" cy="76" r="6" fill="#257de0"/>
+<text x="102.0" y="80.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">1 · Enter now</text>
+<circle cx="207.36" cy="76" r="6" fill="#f47230"/>
+<text x="219.4" y="80.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">2 · Build presence</text>
+<circle cx="358.32000000000005" cy="76" r="6" fill="#b8b8b8"/>
+<text x="370.3" y="80.0" font-size="12" font-weight="400" fill="#666666" text-anchor="start">3–4 · Differentiate / monitor</text>
+<text x="24.0" y="526.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Source: Google Ads Keyword Planner (new Tay Ninh province), Google Maps (1,293 results) · 12 Dec 2026 · rule D-07</text>
+</svg>

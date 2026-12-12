@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="424" viewBox="0 0 880 424" role="img" aria-label="Supply gap by industry and area" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<title>Supply gap by industry and area</title>
+<rect width="880" height="424" rx="8" fill="#0d1117"/>
+<text x="24.0" y="34.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="start">Share of Google Maps results that are suppliers outside the searched province</text>
+<text x="24.0" y="56.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start">Per industry, for queries ending in “… long an” and “… tây ninh”</text>
+<line x1="170.0" y1="94.0" x2="170.0" y2="358.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="170.0" y="376.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">0%</text>
+<line x1="296.0" y1="94.0" x2="296.0" y2="358.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="296.0" y="376.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">20%</text>
+<line x1="422.0" y1="94.0" x2="422.0" y2="358.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="422.0" y="376.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">40%</text>
+<line x1="548.0" y1="94.0" x2="548.0" y2="358.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="548.0" y="376.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">60%</text>
+<line x1="674.0" y1="94.0" x2="674.0" y2="358.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="674.0" y="376.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">80%</text>
+<line x1="800.0" y1="94.0" x2="800.0" y2="358.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
+<text x="800.0" y="376.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">100%</text>
+<text x="156.0" y="125.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">Corporate gifts</text>
+<path d="M170.0,104.0 h506.9 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-506.9 z" fill="#338ced"/>
+<text x="686.9" y="117.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start">81%</text>
+<path d="M170.0,122.0 h68.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-68.4 z" fill="#e76624"/>
+<text x="248.4" y="135.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">12%</text>
+<text x="156.0" y="177.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">Signage</text>
+<path d="M170.0,156.0 h438.3 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-438.3 z" fill="#338ced"/>
+<text x="618.3" y="169.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start">70%</text>
+<path d="M170.0,174.0 h210.2 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-210.2 z" fill="#e76624"/>
+<text x="390.2" y="187.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">34%</text>
+<text x="156.0" y="229.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">Packaging</text>
+<path d="M170.0,208.0 h396.7 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-396.7 z" fill="#338ced"/>
+<text x="576.7" y="221.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start">64%</text>
+<path d="M170.0,226.0 h465.4 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-465.4 z" fill="#e76624"/>
+<text x="645.4" y="239.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">74%</text>
+<text x="156.0" y="281.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">Furniture</text>
+<path d="M170.0,260.0 h379.0 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-379.0 z" fill="#338ced"/>
+<text x="559.0" y="273.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start">61%</text>
+<path d="M170.0,278.0 h128.9 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-128.9 z" fill="#e76624"/>
+<text x="308.9" y="291.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">21%</text>
+<text x="156.0" y="333.0" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">General printing</text>
+<path d="M170.0,312.0 h253.0 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-253.0 z" fill="#338ced"/>
+<text x="433.0" y="325.0" font-size="12" font-weight="600" fill="#efefef" text-anchor="start">41%</text>
+<path d="M170.0,330.0 h27.5 a4,4 0 0 1 4,4 v8.0 a4,4 0 0 1 -4,4 h-27.5 z" fill="#e76624"/>
+<text x="207.5" y="343.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">5%</text>
+<line x1="170.0" y1="94.0" x2="170.0" y2="358.0" stroke="#474747" stroke-width="1" stroke-linecap="round"/>
+<line x1="548.0" y1="90.0" x2="548.0" y2="358.0" stroke="#9c9c9c" stroke-width="1.2" stroke-linecap="round"/>
+<text x="552.0" y="86.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="start">60% gap threshold</text>
+<rect x="170" y="68" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="188.0" y="79.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">Long An</text>
+<rect x="270" y="68" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="288.0" y="79.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">Tay Ninh</text>
+<text x="24.0" y="410.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="start">Source: Google Maps list results, 31 queries, 1,293 result cards, located by coordinates · 12 Dec 2026</text>
+</svg>
