@@ -2,6 +2,7 @@
 
 Output: docs/img/border-towns-{light,dark}.svg   town score with factor contributions
         docs/img/border-supply-{light,dark}.svg  relevant local suppliers per town and industry
+        docs/img/border-prices-{light,dark}.svg  Cambodian asking price vs landed Tay Ninh price
 """
 from bcommon import CFG, INDUSTRIES, PROCESSED, read_csv
 from build_readme_charts import THEMES, Svg, footer, header
@@ -73,11 +74,55 @@ def supply(t, mode):
     s.save(f"border-supply-{mode}.svg", "Local supplier counts by border town and industry")
 
 
+def neg_bar(s, x0, y, length, thick, color):
+    """Bar growing left from the zero line, 4px rounded data end on the left."""
+    r = min(4, length / 2, thick / 2)
+    if length <= 0:
+        return
+    s.add(f'<path d="M{x0:.1f},{y:.1f} h-{length - r:.1f} a{r},{r} 0 0 0 -{r},{r} v{thick - 2 * r:.1f} '
+          f'a{r},{r} 0 0 0 {r},{r} h{length - r:.1f} z" fill="{color}"/>')
+
+
+def prices(t, mode):
+    rows = read_csv(PROCESSED / "price_competitiveness.csv")
+    p = CFG["prices"]
+    s = Svg(880, 150 + 34 * len(rows) + 40, t)
+    header(s, "Cambodian asking price vs Tay Ninh price landed in Cambodia (with e-Form D)",
+           f"Gap = Cambodian mid price / landed Vietnamese mid price - 1 · landed = 0% ATIGA duty, "
+           f"{p['import_vat_pct']}% VAT, {p['cross_border_cost_pct']}% border cost")
+    L, Z, R, T = 250, 470, 760, 104
+    lo, hi = -100, 200
+    X = lambda v: Z + v / hi * (R - Z) if v >= 0 else Z + v / -lo * (Z - (L + 20))
+    for v in (-50, 0, 50, 100, 150, 200):
+        s.line(X(v), T - 6, X(v), T + 34 * len(rows), t["axis"] if v == 0 else t["grid"])
+        s.text(X(v), T + 34 * len(rows) + 16, f"{v:+d}%" if v else "0", size=11, color=t["ink2"], anchor="middle")
+    s.text(R + 60, T - 12, "no Form D", size=11, weight=600, color=t["ink2"], anchor="middle")
+    for i, r in enumerate(rows):
+        y = T + 34 * i
+        g = int(r["price_gap_pct"])
+        s.text(L - 12, y + 17, r["product"], size=12.5, weight=600, anchor="end")
+        s.text(L - 12, y + 30, f"{r['industry']} · {r['unit']}", size=10, color=t["ink2"], anchor="end")
+        if g >= 0:
+            s.hbar(Z, y + 6, X(min(g, hi)) - Z, 18, t["s1"])
+            s.text(X(min(g, hi)) + 6, y + 20, f"+{g}%", size=12, weight=600)
+        else:
+            neg_bar(s, Z, y + 6, Z - X(max(g, lo)), 18, t["s2"])
+            s.text(Z + 6, y + 20, f"{g}%", size=12, weight=600)
+        m = r["price_gap_without_form_d_pct"]
+        s.text(R + 60, y + 20, f"{int(m):+d}%" if m else "n/a", size=12, color=t["ink2"], anchor="middle")
+    s.text(24, s.h - 34, "Blue = Cambodian sellers ask more (room to compete) · orange = Vietnamese goods "
+           "cost more once landed · Cambodian prices are Phnom Penh listings", size=11, color=t["ink2"])
+    footer(s, f"Source: Khmer24, shop price lists, phase-1 Tay Ninh prices, ASEAN ATIGA schedule · "
+              f"{p['vnd_per_usd']:,} VND/USD · 12 Dec 2026")
+    s.save(f"border-prices-{mode}.svg", "Price competitiveness of Tay Ninh goods in Cambodia")
+
+
 def main():
     for mode, t in THEMES.items():
         towns(t, mode)
         supply(t, mode)
-    print("  wrote docs/img/border-*.svg (4 files)")
+        prices(t, mode)
+    print("  wrote docs/img/border-*.svg (6 files)")
 
 
 if __name__ == "__main__":

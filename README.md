@@ -107,13 +107,31 @@ The same method, applied to the seven Cambodian towns opposite Tay Ninh's border
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/border-towns-dark.svg">
-  <img alt="Bavet scores 95 of 100, Svay Rieng 55, Chantrea 46, Memot 44, Trapeang Phlong 42, Suong 36, Kampong Cham 29" src="docs/img/border-towns-light.svg" width="100%">
+  <img alt="Bavet scores 95 of 100, Svay Rieng 61, Chantrea 52, Trapeang Phlong 44, Memot 43, Suong 36, Kampong Cham 29" src="docs/img/border-towns-light.svg" width="100%">
 </picture>
 
-- **Enter Bavet first, then Svay Rieng town.** Bavet has the SEZ buyers, sits 4.5 km from the Moc Bai gate and has the largest commercial base. It stays #1 under equal weights.
-- **Demand is invisible on Google.** 0 of 105 "service + town" Autocomplete probes (Khmer, English, Vietnamese) returned a genuine suggestion. Khmer service searches register only in Phnom Penh. Sell directly and through Facebook, TikTok and Telegram.
-- **Furniture leads, then printing and packaging.** Svay Rieng's Trends index is furniture 69, printing 49, packaging 36, signage 0. Six Vietnamese-named furniture shops already trade in Bavet.
-- **Main obstacles:** 14% withholding tax on services performed in Cambodia without a local entity; customs and Form D on every B2B shipment; Khmer and Chinese language needs; Bavet's casino economy shrinking after the 2025–26 crackdown. All 12 obstacles, each with a source, are in [obstacles.csv](markets/cambodia_border/data/raw/obstacles.csv).
+- **Enter Bavet first, then Svay Rieng town.** Bavet has 8 SEZs within 15 km, is a 38-minute drive from Tay Ninh city and has the largest commercial base. Every town keeps its rank under equal weights.
+- **Demand is invisible on Google.**
+  - 0 of 105 "service + town" Autocomplete probes (Khmer, English, Vietnamese) returned a genuine suggestion.
+  - Keyword Planner shows 10–100 searches a month per keyword in each border province.
+  - Khmer-script keywords have no data anywhere.
+  - Sell directly and through Facebook, TikTok and Telegram.
+- **Tay Ninh can win on price for printing and made-to-measure furniture.**
+  - Landed in Cambodia with an e-Form D (0% duty, 10% VAT, 10% border cost), Tay Ninh goods undercut Phnom Penh asking prices on 9 of 13 products.
+  - Wins: banners +141%, flyers +114%, kitchen cabinets +144%, wardrobes +93%.
+  - Losses: beds, sofa sets, finished signboards and paper bags.
+- **Main obstacles:**
+  - 14% withholding tax on services performed in Cambodia without a local entity;
+  - customs and e-Form D on every B2B shipment (without Form D, furniture pays 35% duty);
+  - Khmer and Chinese language needs;
+  - Bavet's casino economy shrinking after the 2025–26 crackdown.
+
+  All 12 obstacles, each with a source, are in [obstacles.csv](markets/cambodia_border/data/raw/obstacles.csv).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/border-prices-dark.svg">
+  <img alt="Price gap of Cambodian asking prices over landed Tay Ninh prices: kitchen cabinet +144%, banner +141%, flyer +114%, wardrobe +93%; bed -21%, signboard -23%, paper bag -37%, sofa set -53%" src="docs/img/border-prices-light.svg" width="100%">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/border-supply-dark.svg">
@@ -159,7 +177,7 @@ flowchart LR
 | 🎯 | [Findings & recommendations](docs/05_findings_and_recommendations.md) | Answers to every question, opportunity matrix, 90-day plan with KPIs |
 | ⚖️ | [Decision log](docs/06_decision_log.md) | 9 analytical decisions with alternatives and rationale; open decisions |
 | 🔁 | [Replication playbook](docs/07_replicate_for_a_new_market.md) | Rerun the study for a new market |
-| 🌏 | [Phase 2: Cambodian border](docs/08_phase2_cambodia_border.md) | Seven towns ranked by a weighted score, demand signals, 12 sourced obstacles, 90-day Bavet plan |
+| 🌏 | [Phase 2: Cambodian border](docs/08_phase2_cambodia_border.md) | Seven towns ranked by a weighted score, search volume, landed-price comparison, 12 sourced obstacles, 90-day Bavet plan |
 
 ## Run it
 
@@ -167,7 +185,7 @@ Python 3.11+ and nothing else (standard library only).
 
 ```bash
 python run_pipeline.py              # rebuild both markets' outputs and charts from the raw snapshots (~1 s)
-python -m unittest discover tests   # 16 acceptance checks traced to the requirements
+python -m unittest discover tests   # 20 acceptance checks traced to the requirements
 python run_pipeline.py --market cambodia_border   # one market only
 python run_pipeline.py --collect    # optional: re-collect Autocomplete and Trends first (~20 min)
 ```
@@ -211,7 +229,8 @@ Each limitation, its effect and its mitigation are in [docs/03_methodology.md](d
 ## Next
 
 - [x] **Phase 2:** the Cambodian border market: towns ranked, obstacles listed ([docs/08](docs/08_phase2_cambodia_border.md))
-- [ ] Phase 2 follow-ups: road distances, ATIGA duty rates for HS 4911/4819/9403, factory counts per town
+- [x] Phase 2 follow-ups: road distances, ATIGA duty rates, SEZ locations, Keyword Planner volume, Cambodian prices
+- [ ] Phase 2 next: broker quote for the border cost, Bavet field price check, Facebook/TikTok demand
 - [ ] Quarterly re-collection to track whether the priority-1 supply gaps close
 - [ ] Social-channel phase: Facebook and Zalo demand signals
 

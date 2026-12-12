@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipeline" / "border"))
 
-from bcommon import CFG, INDUSTRIES, PROCESSED, RAW, TOWNS, read_csv  # noqa: E402
+from bcommon import CFG, INDUSTRIES, PROCESSED, RAW, TOWNS, km, read_csv  # noqa: E402
 
 
 class TestTownScore(unittest.TestCase):
@@ -33,6 +33,47 @@ class TestTownScore(unittest.TestCase):
             self.assertAlmostEqual(sum(parts.values()), float(r["score"]), delta=0.3, msg=r["town"])
             for k, v in parts.items():
                 self.assertTrue(0 <= v <= w[k] * 100 + 0.05, (r["town"], k, v))
+
+
+    def test_sez_and_access_inputs_are_recomputed_from_raw_points(self):
+        sez = read_csv(RAW / "sez_points.csv")
+        road = {r["town"]: r for r in read_csv(RAW / "road_distances.csv") if r["origin"] == CFG["survey"]["hub"]["name"]}
+        town = {t["name"]: t for t in TOWNS}
+        for r in self.rows:
+            t = town[r["town"]]
+            n = sum(km(t["lat"], t["lng"], float(z["lat"]), float(z["lng"])) <= CFG["score"]["sez_radius_km"] for z in sez)
+            self.assertEqual(int(r["sez_within_radius"]), n, r["town"])
+            self.assertEqual(float(r["drive_minutes_from_hub"]), float(road[r["town"]]["drive_minutes"]), r["town"])
+
+
+class TestSearchVolume(unittest.TestCase):
+    def test_volume_bands_are_ordered_and_khmer_has_no_data(self):
+        rows = read_csv(PROCESSED / "search_volume_kh.csv")
+        self.assertEqual(len(rows), 5 * len(INDUSTRIES))
+        for r in rows:
+            self.assertLessEqual(int(r["monthly_searches_low"]), int(r["monthly_searches_high"]))
+            self.assertEqual(int(r["khmer_keywords_with_data"]), 0, r["location"])
+        mapped = {k for kws in CFG["keyword_planner"]["industry"].values() for k in kws}
+        self.assertFalse({r["keyword"] for r in read_csv(RAW / "keyword_planner_kh.csv")} - mapped)
+
+
+class TestPrices(unittest.TestCase):
+    def test_landed_price_formula_and_gap(self):
+        p = CFG["prices"]
+        rows = read_csv(PROCESSED / "price_competitiveness.csv")
+        self.assertEqual(len(rows), len(p["pairs"]))
+        for r in rows:
+            k = (1 + float(r["atiga_duty_pct"]) / 100) * (1 + p["import_vat_pct"] / 100) * (1 + p["cross_border_cost_pct"] / 100)
+            self.assertAlmostEqual(float(r["landed_with_form_d"]), float(r["vn_price_mid"]) * k, delta=0.02, msg=r["product"])
+            gap = 100 * (float(r["kh_price_mid"]) / float(r["landed_with_form_d"]) - 1)
+            self.assertAlmostEqual(int(r["price_gap_pct"]), gap, delta=2, msg=r["product"])
+            if r["landed_without_form_d"]:
+                self.assertGreaterEqual(float(r["landed_without_form_d"]), float(r["landed_with_form_d"]))
+
+    def test_every_cambodian_price_cites_a_url(self):
+        for r in read_csv(RAW / "cambodia_prices.csv"):
+            self.assertTrue(r["source_url"].startswith("http"), r["item_en"])
+            self.assertLessEqual(float(r["price_from_usd"]), float(r["price_to_usd"]), r["item_en"])
 
 
 class TestSupply(unittest.TestCase):

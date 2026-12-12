@@ -1,11 +1,13 @@
 """Phase 2, step B0 - Tableau-ready extracts for the border market (title-case columns).
 
 Output: markets/cambodia_border/tableau/
-  border_town_scorecard.csv  one row per town
+  border_town_scorecard.csv  one row per town (SEZ Count = zones within config sez_radius_km)
   border_town_factors.csv    one row per (town, factor): points for a stacked bar
   border_supply.csv          one row per (town, industry)
   border_obstacles.csv       one row per obstacle, with source
   border_trends.csv          Google Trends index for the border provinces and Phnom Penh
+  border_prices.csv          one row per product: Cambodian price vs landed Tay Ninh price
+  border_search_volume.csv   Keyword Planner volume band per (location, industry)
 """
 from bcommon import CFG, MARKET, PROCESSED, RAW, read_csv, write_csv
 
@@ -22,9 +24,10 @@ def main() -> None:
     write_csv(OUT / "border_town_scorecard.csv", [{
         "Rank": r["rank"], "Town": r["town"], "Province": r["province"], "Score": r["score"],
         "Rank (equal weights)": r["rank_equal_weights"], "Population": r["population"],
-        "Population Year": r["population_year"], "Admin Unit": r["admin_unit"], "SEZ Count": r["sez_count"],
+        "Population Year": r["population_year"], "Admin Unit": r["admin_unit"], "SEZ Count": r["sez_within_radius"],
         "Maps Listings within Radius": r["maps_listings_in_radius"],
-        "Km from Tay Ninh City": r["km_from_tay_ninh_hub"], "Nearest Gate": r["nearest_gate"],
+        "Km from Tay Ninh City": r["km_from_tay_ninh_hub"], "Road Km from Tay Ninh City": r["road_km_from_hub"],
+        "Drive Minutes from Tay Ninh City": r["drive_minutes_from_hub"], "Nearest Gate": r["nearest_gate"],
         "Km to Nearest Gate": r["km_to_nearest_gate"], "Relevant Local Suppliers": r["relevant_local_suppliers"],
         "Mean Supply Gap": r["mean_supply_gap"], "Province Trends Index": r["province_trends_index"],
         "Open Industries": r["open_industries"], "Economy Note": r["economy_note"],
@@ -48,6 +51,21 @@ def main() -> None:
         "Industry": r["industry"], "Keyword": r["keyword"], "Language": r["language"],
         "Province": PROVINCES[r["geo"]], "Interest Index": r["interest_index"],
     } for r in read_csv(PROCESSED / "trends_province_index.csv") if r["geo"] in PROVINCES])
+    write_csv(OUT / "border_prices.csv", [{
+        "Order": i + 1, "Industry": r["industry"], "Product": r["product"], "Unit": r["unit"], "HS Code": r["hs_code"],
+        "Cambodia Price Low": r["kh_price_low"], "Cambodia Price High": r["kh_price_high"],
+        "Cambodia Price Mid": r["kh_price_mid"], "Tay Ninh Price Mid USD": r["vn_price_mid"],
+        "Landed with Form D": r["landed_with_form_d"], "Landed without Form D": r["landed_without_form_d"],
+        "Price Gap %": r["price_gap_pct"], "Price Gap without Form D %": r["price_gap_without_form_d_pct"],
+        "Verdict": r["verdict"], "MFN Duty %": r["mfn_duty_pct"],
+    } for i, r in enumerate(read_csv(PROCESSED / "price_competitiveness.csv"))])
+    write_csv(OUT / "border_search_volume.csv", [{
+        "Location": r["location"], "Industry": r["industry"], "Searches Low": r["monthly_searches_low"],
+        "Searches High": r["monthly_searches_high"],
+        "Searches Mid": (int(r["monthly_searches_low"]) + int(r["monthly_searches_high"])) / 2,
+        "Keywords with Data": r["keywords_with_data"], "Google Reach Users": r["reach_users"],
+        "Per 10k Users Low": r["searches_per_10k_users_low"], "Per 10k Users High": r["searches_per_10k_users_high"],
+    } for r in read_csv(PROCESSED / "search_volume_kh.csv")])
 
 
 if __name__ == "__main__":

@@ -51,6 +51,8 @@ Every business question is traced through the analysis requirement, the metric, 
 | P2-02 | What do people search, and in which language? | Autocomplete (km/en/vi), Trends by province | `border/collect_search_signals` | `autocomplete_town_probe.csv`, `trends_province_index.csv` |
 | P2-03 | Who already supplies each town, per industry? | Google Maps, 35 queries | `border/process_maps` | `town_industry_supply.csv`, `maps_results.csv` |
 | P2-04 | What stands in the way of entry? | Desk research, one source URL per row | — (curated raw file) | `markets/cambodia_border/data/raw/obstacles.csv` |
+| P2-05 | Can Tay Ninh goods compete on price once landed in Cambodia? | Khmer24 and shop price lists, phase-1 prices, ATIGA schedule | `border/build_price_competitiveness` | `price_competitiveness.csv` |
+| P2-06 | How many people search for these services in each border province? | Google Ads Keyword Planner and reach | `border/process_search_volume` | `search_volume_kh.csv` |
 
 Acceptance checks for phase 2 are in `tests/test_border.py`:
 - the score weights sum to 1;

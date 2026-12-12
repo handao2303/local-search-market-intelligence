@@ -110,13 +110,133 @@ seeds_vi = ["in ấn", "nội thất", "bảng hiệu", "bao bì", "quà tặng"
 false_matches = ["bavette", "memotong", "memotret", "dilarang", "gift card"]
 town_names_km = { "Bavet" = "បាវិត", "Svay Rieng" = "ស្វាយរៀង", "Chantrea" = "ចន្ទ្រា", "Trapeang Phlong" = "ត្រពាំងផ្លុង", "Memot" = "មេមត់", "Suong" = "សួង", "Kampong Cham" = "កំពង់ចាម" }
 
+# Keyword Planner (Google Ads, "Get search volume", all languages, Google Search, Dec 2025 - Nov 2026).
+# Each keyword belongs to one industry; volumes are Google's ranges (an account without spend
+# sees buckets such as "10 - 100"), so totals are reported as a low-high band.
+[keyword_planner.industry]
+"Wood Furniture" = ["furniture", "furniture shop", "wardrobe", "kitchen cabinet", "sofa", "bed", "office furniture", "គ្រឿង សង្ហារឹម", "ទូ ខោអាវ", "nội thất"]
+"Packaging Printing" = ["packaging", "carton box", "paper bag", "box packaging", "ប្រអប់ ក្រដាស", "bao bì"]
+"Corporate Gifts" = ["gift", "gift shop", "uniform", "t shirt printing", "កាដូ", "quà tặng"]
+"Signage & Advertising" = ["sign", "signage", "sign board", "billboard", "led sign", "ស្លាក សញ្ញា", "bảng hiệu"]
+"General Printing" = ["printing", "printing shop", "business card", "banner printing", "sticker printing", "បោះពុម្ព", "in ấn"]
+
 # ---------------------------------------------------------------------------------------------
 # Town score (docs/08 explains each factor). Weights sum to 1. Each factor is scaled 0-1 across
 # the candidate towns (min-max), then score = 100 x sum(weight x factor).
 # ---------------------------------------------------------------------------------------------
+[score]
+sez_radius_km = 15     # SEZs counted within this distance of the town centre (raw/sez_points.csv)
+
 [score.weights]
 market_size = 0.25     # commercial density: distinct Google Maps listings within radius_km
-economic_engine = 0.25 # special economic zones (industrial buyers) - from town_profiles.csv
-access = 0.20          # straight-line km from the Tay Ninh hub (closer = better)
+economic_engine = 0.25 # special economic zones within sez_radius_km (industrial buyers)
+access = 0.20          # road drive minutes from the Tay Ninh hub, OSRM (shorter = better)
 supply_gap = 0.15      # mean share of Maps cards that are not a local relevant supplier
 digital_signal = 0.15  # Google Trends interest of the town's province (English keywords)
+
+# ---------------------------------------------------------------------------------------------
+# Price competitiveness (BQ2 for the border). A Tay Ninh / southern-Vietnam price from phase 1
+# (data/processed/price_reference_local.csv) is converted to USD and taken to the buyer's door:
+#   landed = VN price x (1 + duty) x (1 + import VAT) x (1 + cross-border cost)
+# and compared with what Cambodian sellers ask (raw/cambodia_prices.csv). Duty is the ATIGA rate
+# with an e-Form D and the MFN rate without one (raw/tariffs.csv, matched on hs).
+# ---------------------------------------------------------------------------------------------
+[prices]
+vnd_per_usd = 26180            # Vietcombank selling rate, 6 Dec 2026 (VnExpress)
+fx_source = "https://e.vnexpress.net/news/business/markets/dollar-slides-against-dong-5154125.html"
+import_vat_pct = 10            # Cambodian import VAT on CIF + duty (trade.gov, 2025)
+cross_border_cost_pct = 10     # ASSUMPTION: truck Tay Ninh-Bavet, broker, e-Form D and border fees as a
+                               # share of goods value; replace with a Moc Bai broker quote
+
+# Each pair: the Cambodian items (item_en in cambodia_prices.csv) and the Vietnamese items
+# (item_en in price_reference_local.csv) that describe the same product in the same unit.
+[[prices.pairs]]
+name = "Hiflex banner print"
+unit = "USD/m2"
+hs = "4911.10"
+kh = ["Hiflex/PVC banner print", "Hiflex banner print (volume tiers)", "PVC banner print (volume tiers)"]
+vn = ["Hiflex banner print"]
+
+[[prices.pairs]]
+name = "Indoor decal / sticker print"
+unit = "USD/m2"
+hs = "3919.90"
+kh = ["Sticker/vinyl decal print", "PP/PVC sticker digital print (indoor)"]
+vn = ["PP decal print"]
+
+[[prices.pairs]]
+name = "Finished signboard (basic)"
+unit = "USD/m2"
+hs = "9405.60"
+kh = ["Finished shop sign / light box production"]
+vn = ["Hiflex banner signboard", "Light box single/double sided (Long An service page)"]
+
+[[prices.pairs]]
+name = "Business cards, box of 100"
+unit = "USD/box"
+hs = "4911.10"
+kh = ["Business card (digital)", "Business card (offset)", "Business card"]
+vn = ["Business cards|5.4x9cm"]
+
+[[prices.pairs]]
+name = "A5 flyer"
+unit = "USD/piece"
+hs = "4911.10"
+kh = ["Flyer A5 (offset)"]
+vn = ["A5 flyers"]
+
+[[prices.pairs]]
+name = "Corrugated carton, small (~30x20 cm)"
+unit = "USD/piece"
+hs = "4819.10"
+kh = ["Corrugated carton (RSC)|30x20x15cm"]
+vn = ["Corrugated carton box, 3-ply|30x20x20"]
+
+[[prices.pairs]]
+name = "Corrugated carton, medium (~40x30 cm)"
+unit = "USD/piece"
+hs = "4819.10"
+kh = ["Corrugated carton (RSC)|44x29x22cm"]
+vn = ["Corrugated carton box, 3-ply|40x30x30"]
+
+[[prices.pairs]]
+name = "Printed kraft paper bag"
+unit = "USD/piece"
+hs = "4819.40"
+kh = ["Printed kraft paper bag", "Printed kraft paper bag L"]
+vn = ["Printed kraft paper bag"]
+
+[[prices.pairs]]
+name = "Logo mug"
+unit = "USD/piece"
+hs = "6912"                    # ceramic tableware: not in tariffs.csv, so only the ATIGA case is shown
+kh = ["Logo mug"]
+vn = ["White ceramic mug with logo"]
+
+[[prices.pairs]]
+name = "Wardrobe"
+unit = "USD/piece"
+hs = "9403.50"
+kh = ["Wardrobe", "Wardrobe (large)"]
+vn = ["Wardrobe, MDF", "Wardrobe, compact modern", "Wooden wardrobe"]
+
+[[prices.pairs]]
+name = "Bed 1.8 m"
+unit = "USD/piece"
+hs = "9403.50"
+kh = ["Bed frame 1.8 m", "Bed 1.8 m (modern)"]
+vn = ["Engineered-wood bed 1.8x2m"]
+
+[[prices.pairs]]
+name = "Wooden sofa set"
+unit = "USD/set"
+hs = "9403.60"
+kh = ["Wooden sofa set", "Sofa set (material unspecified)"]
+vn = ["Wooden living-room sofa set (gỗ mật)", "Wooden sofa set (salon)"]
+
+[[prices.pairs]]
+name = "Kitchen cabinet"
+unit = "USD/linear m"
+hs = "9403.40"
+kh = ["Kitchen cabinet (custom)"]
+vn = ["Kitchen cabinet, moisture-resistant MDF (Tay Ninh page)", "Aluminium-panel kitchen cabinet (Long An page)"]

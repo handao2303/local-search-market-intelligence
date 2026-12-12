@@ -1,0 +1,14 @@
+location,location_type,parent,reach_users,note
+Cambodia,country,,6150000,Google Ads location picker reach (users Google can show ads to); read 2026-12-12
+Phnom Penh,province,Cambodia,5320000,capital - reference
+Kampong Cham,province,Cambodia,206000,
+Krong Kampong Cham,city,Kampong Cham,125000,town in this study: Kampong Cham
+Svay Rieng,province,Cambodia,103000,Bavet and Chantrea are not separately targetable locations
+Svay Rieng,city,Svay Rieng,18000,town in this study: Svay Rieng
+Chrak Mtes,municipality,Svay Rieng,4000,commune next to Bavet SEZ belt
+Prey Angkunh,municipality,Svay Rieng,3000,commune next to Bavet SEZ belt
+Tbong Khmum,province,Cambodia,70000,
+Sangkat Suong,municipality,Tbong Khmum,8000,town in this study: Suong
+Trapeang Phlong,municipality,Tbong Khmum,3000,town in this study: Trapeang Phlong
+Memot,municipality,Tbong Khmum,3000,town in this study: Memot
+Tay Ninh,province,Vietnam,3390000,benchmark (merged Tay Ninh + Long An)
