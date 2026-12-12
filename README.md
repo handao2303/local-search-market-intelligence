@@ -13,7 +13,7 @@ Public Google data only · one command to reproduce · ready to rerun for a new 
 ![Dependencies](https://img.shields.io/badge/dependencies-standard%20library%20only-brightgreen)
 ![Snapshot](https://img.shields.io/badge/data%20snapshot-12%20Dec%202026-lightgrey)
 
-[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
+[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [Dashboards](#dashboards) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
 
 </div>
 
@@ -86,6 +86,19 @@ When Google cannot find enough relevant local businesses, it fills the list with
 - Aluminium signboards with raised letters cost 1.0–3.5M VND/m².
 
 **No supplier based in Long An publishes prices online**, so a clear price list is itself a differentiator.
+
+## Dashboards
+
+The same data, published as an 8-page Tableau workbook (snapshot 12 Dec 2026). Click any page for the full-size image.
+
+| | |
+|:---:|:---:|
+| [<img src="docs/img/dashboards/0_executive_summary.png" alt="Executive summary" width="100%">](docs/img/dashboards/0_executive_summary.png)<br/>**0 · Executive summary** | [<img src="docs/img/dashboards/1_search_demand.png" alt="Search demand" width="100%">](docs/img/dashboards/1_search_demand.png)<br/>**1 · Search demand** — local vs national volume per keyword |
+| [<img src="docs/img/dashboards/2_trends_regions.png" alt="Trends and regions" width="100%">](docs/img/dashboards/2_trends_regions.png)<br/>**2 · Trends & regions** — weekly seasonality, interest by old province | [<img src="docs/img/dashboards/3_competitors_prices.png" alt="Competitors and prices" width="100%">](docs/img/dashboards/3_competitors_prices.png)<br/>**3 · Competitors & prices** — top Maps businesses, public price list |
+| [<img src="docs/img/dashboards/4_google_maps_who_shows_up.png" alt="Google Maps who shows up" width="100%">](docs/img/dashboards/4_google_maps_who_shows_up.png)<br/>**4 · Google Maps** — visibility score and local-supply gap | [<img src="docs/img/dashboards/5_google_search_phrases_who_ranks.png" alt="Google Search phrases and who ranks" width="100%">](docs/img/dashboards/5_google_search_phrases_who_ranks.png)<br/>**5 · Google Search** — who ranks on page 1, what locals type |
+| [<img src="docs/img/dashboards/6_demand_ranking_timing.png" alt="Demand ranking and timing" width="100%">](docs/img/dashboards/6_demand_ranking_timing.png)<br/>**6 · Demand ranking & timing** — volume vs CPC, monthly peaks | [<img src="docs/img/dashboards/7_local_prices.png" alt="Local prices" width="100%">](docs/img/dashboards/7_local_prices.png)<br/>**7 · Local prices** — local suppliers first, national reference |
+
+<sub>Two further pages (our position vs market, and where to play with customer overlay) use internal company data and are kept out of this public repository by design.</sub>
 
 ## How it was done
 
