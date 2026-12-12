@@ -15,6 +15,6 @@ jobs:
       - name: Rebuild all outputs from the raw snapshot
         run: python run_pipeline.py
       - name: Outputs must be identical to the committed files
-        run: git diff --exit-code -- data/processed tableau docs/img
+        run: git diff --exit-code -- data/processed tableau docs/img markets/cambodia_border/data/processed
       - name: Acceptance checks
         run: python -m unittest discover tests -v

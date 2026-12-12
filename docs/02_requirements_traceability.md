@@ -42,3 +42,18 @@ Every business question is traced through the analysis requirement, the metric, 
 - Every price row has a valid range and a source URL. Client-owned prices are never labelled "Local".
 - Every industry × area pair in the opportunity matrix has exactly one priority, and the rule is reproduced independently in the test.
 - No public output file has a column that refers to the client's internal data.
+
+## Phase 2 · Cambodian border (docs/08)
+
+| ID | Question / requirement | Source | Pipeline step | Output |
+|---|---|---|---|---|
+| P2-01 | Which border towns should the client target? Rank them. | Maps, Trends, `town_profiles.csv` | `border/score_towns` | `markets/cambodia_border/data/processed/town_scorecard.csv` |
+| P2-02 | What do people search, and in which language? | Autocomplete (km/en/vi), Trends by province | `border/collect_search_signals` | `autocomplete_town_probe.csv`, `trends_province_index.csv` |
+| P2-03 | Who already supplies each town, per industry? | Google Maps, 35 queries | `border/process_maps` | `town_industry_supply.csv`, `maps_results.csv` |
+| P2-04 | What stands in the way of entry? | Desk research, one source URL per row | — (curated raw file) | `markets/cambodia_border/data/raw/obstacles.csv` |
+
+Acceptance checks for phase 2 are in `tests/test_border.py`:
+- the score weights sum to 1;
+- the score equals the sum of the factor contributions, and each contribution stays within its cap;
+- supplier counts are reproduced independently from the card-level data;
+- every town fact and every obstacle cites a source.

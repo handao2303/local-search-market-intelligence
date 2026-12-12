@@ -1,6 +1,8 @@
 # 07 · Replicate the study for a new market
 
-The pipeline was built so that phase 2 (the Cambodian border market next to Tay Ninh) and any later market reuse the same method and code, and give comparable numbers.
+The pipeline was built so that any later market reuses the same method and code, and gives comparable numbers.
+
+> **Worked example.** Phase 2, the Cambodian border market, was built this way. It has its own folder (`markets/cambodia_border/`: `config.toml`, `data/raw/`, `data/processed/`) and steps in `pipeline/border/`, and runs with `python run_pipeline.py --market cambodia_border`. Search volume there is too thin for Keyword Planner and Autocomplete to rank towns, so it adds a weighted town score: commercial density, industrial zones, access, supply gap and search signal. Distance from the town centre replaces the province border rule. See [08_phase2_cambodia_border.md](08_phase2_cambodia_border.md).
 
 ## Steps
 

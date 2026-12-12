@@ -1,0 +1,122 @@
+# Phase 2 survey definition: the Cambodian border market opposite Tay Ninh.
+# Same five industries as phase 1, so results stay comparable. Every number used by the town
+# score is either computed from the raw files or set here, in one place.
+
+[survey]
+name = "Cambodian border market opposite Tay Ninh - demand and entry obstacles, Dec 2026"
+snapshot_date = "2026-12-12"
+hub = { name = "Tay Ninh city", lat = 11.3137, lng = 106.0967 }   # where the client delivers from
+
+# Candidate towns. Coordinates: OpenStreetMap Nominatim (town or commune centre).
+# Supply is counted within `radius_km` of the centre.
+[maps]
+radius_km = 10
+generic_categories = ["", "Store", "Manufacturer", "Corporate office", "General store", "Company",
+                      "Warehouse", "Wholesaler", "Shopping mall", "Market", "Grocery store"]
+
+[[towns]]
+name = "Bavet"
+province = "Svay Rieng"
+trends_geo = "KH-20"
+lat = 11.0638
+lng = 106.1366
+
+[[towns]]
+name = "Svay Rieng"
+province = "Svay Rieng"
+trends_geo = "KH-20"
+lat = 11.0839
+lng = 105.8003
+
+[[towns]]
+name = "Chantrea"
+province = "Svay Rieng"
+trends_geo = "KH-20"
+lat = 10.9204
+lng = 106.0907
+
+[[towns]]
+name = "Trapeang Phlong"
+province = "Tbong Khmum"
+trends_geo = "KH-25"
+lat = 11.6802
+lng = 105.9703
+
+[[towns]]
+name = "Memot"
+province = "Tbong Khmum"
+trends_geo = "KH-25"
+lat = 11.8282
+lng = 106.1802
+
+[[towns]]
+name = "Suong"
+province = "Tbong Khmum"
+trends_geo = "KH-25"
+lat = 11.9115
+lng = 105.6533
+
+[[towns]]
+name = "Kampong Cham"
+province = "Kampong Cham"
+trends_geo = "KH-3"
+lat = 11.9922
+lng = 105.4628
+
+# Industries: Google Maps query used for every town (hl=en, "<query> near <town>, Cambodia"),
+# words that prove relevance in the Maps category or the business name (English, Khmer),
+# and the keywords compared in Google Trends across Cambodian provinces.
+[[industries]]
+name = "Wood Furniture"
+maps_query = "furniture store"
+category_ok = ["furniture", "carpenter", "cabinet", "kitchen", "wood", "mattress", "bed"]
+name_ok = ["furniture", "wood", "គ្រឿងសង្ហារឹម", "ឈើ", "đồ gỗ", "nội thất", "sofa"]
+trends_keywords = ["furniture", "គ្រឿងសង្ហារឹម"]
+
+[[industries]]
+name = "Packaging Printing"
+maps_query = "packaging company"
+category_ok = ["packag", "box", "carton", "paper", "plastic bag", "label"]
+name_ok = ["packag", "carton", "box", "ប្រអប់", "bao bì", "paper"]
+trends_keywords = ["packaging", "carton box"]
+
+[[industries]]
+name = "Corporate Gifts"
+maps_query = "gift shop"
+category_ok = ["gift", "souvenir", "promotional", "uniform", "embroider", "t-shirt"]
+name_ok = ["gift", "souvenir", "កាដូ", "uniform", "quà"]
+trends_keywords = ["gift shop", "uniform"]
+
+[[industries]]
+name = "Signage & Advertising"
+maps_query = "sign shop"
+category_ok = ["sign", "advertis", "banner", "neon", "billboard", "graphic design"]
+name_ok = ["sign", "advertis", "banner", "ស្លាក", "led", "quảng cáo", "biển"]
+trends_keywords = ["signage", "ស្លាកសញ្ញា"]
+
+[[industries]]
+name = "General Printing"
+maps_query = "printing shop"
+category_ok = ["print", "copy", "photocopy", "stationery", "screen print"]
+name_ok = ["print", "copy", "បោះពុម្ព", "photo", "in ấn", "photocopy"]
+trends_keywords = ["printing", "បោះពុម្ព"]
+
+# Autocomplete probes: does anyone type "<service> <town>"? Languages: English, Khmer, Vietnamese.
+[autocomplete]
+seeds_en = ["printing", "furniture", "signage", "packaging", "gift"]
+seeds_km = ["បោះពុម្ព", "គ្រឿងសង្ហារឹម", "ស្លាកសញ្ញា", "ប្រអប់", "កាដូ"]
+seeds_vi = ["in ấn", "nội thất", "bảng hiệu", "bao bì", "quà tặng"]
+# Suggestions that contain the words by accident (steak cuts, Indonesian verbs, gift cards).
+false_matches = ["bavette", "memotong", "memotret", "dilarang", "gift card"]
+town_names_km = { "Bavet" = "បាវិត", "Svay Rieng" = "ស្វាយរៀង", "Chantrea" = "ចន្ទ្រា", "Trapeang Phlong" = "ត្រពាំងផ្លុង", "Memot" = "មេមត់", "Suong" = "សួង", "Kampong Cham" = "កំពង់ចាម" }
+
+# ---------------------------------------------------------------------------------------------
+# Town score (docs/08 explains each factor). Weights sum to 1. Each factor is scaled 0-1 across
+# the candidate towns (min-max), then score = 100 x sum(weight x factor).
+# ---------------------------------------------------------------------------------------------
+[score.weights]
+market_size = 0.25     # commercial density: distinct Google Maps listings within radius_km
+economic_engine = 0.25 # special economic zones (industrial buyers) - from town_profiles.csv
+access = 0.20          # straight-line km from the Tay Ninh hub (closer = better)
+supply_gap = 0.15      # mean share of Maps cards that are not a local relevant supplier
+digital_signal = 0.15  # Google Trends interest of the town's province (English keywords)

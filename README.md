@@ -13,7 +13,7 @@ Public Google data only · one command to reproduce · ready to rerun for a new 
 ![Dependencies](https://img.shields.io/badge/dependencies-standard%20library%20only-brightgreen)
 ![Snapshot](https://img.shields.io/badge/data%20snapshot-12%20Dec%202026-lightgrey)
 
-[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [Dashboards](#dashboards) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
+[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [Dashboards](#dashboards) · [Phase 2](#phase-2--the-cambodian-border) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
 
 </div>
 
@@ -100,6 +100,25 @@ The same data, published as an 8-page Tableau workbook (snapshot 12 Dec 2026). C
 
 <sub>Two further pages (our position vs market, and where to play with customer overlay) use internal company data and are kept out of this public repository by design.</sub>
 
+## Phase 2 · The Cambodian border
+
+The same method, applied to the seven Cambodian towns opposite Tay Ninh's border gates ([full analysis](docs/08_phase2_cambodia_border.md)).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/border-towns-dark.svg">
+  <img alt="Bavet scores 95 of 100, Svay Rieng 55, Chantrea 46, Memot 44, Trapeang Phlong 42, Suong 36, Kampong Cham 29" src="docs/img/border-towns-light.svg" width="100%">
+</picture>
+
+- **Enter Bavet first, then Svay Rieng town.** Bavet has the SEZ buyers, sits 4.5 km from the Moc Bai gate and has the largest commercial base. It stays #1 under equal weights.
+- **Demand is invisible on Google.** 0 of 105 "service + town" Autocomplete probes (Khmer, English, Vietnamese) returned a genuine suggestion. Khmer service searches register only in Phnom Penh. Sell directly and through Facebook, TikTok and Telegram.
+- **Furniture leads, then printing and packaging.** Svay Rieng's Trends index is furniture 69, printing 49, packaging 36, signage 0. Six Vietnamese-named furniture shops already trade in Bavet.
+- **Main obstacles:** 14% withholding tax on services performed in Cambodia without a local entity; customs and Form D on every B2B shipment; Khmer and Chinese language needs; Bavet's casino economy shrinking after the 2025–26 crackdown. All 12 obstacles, each with a source, are in [obstacles.csv](markets/cambodia_border/data/raw/obstacles.csv).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/border-supply-dark.svg">
+  <img alt="Relevant local suppliers within 10 km: packaging and signage are almost empty in every town; Bavet is the only town with Vietnamese-named suppliers" src="docs/img/border-supply-light.svg" width="100%">
+</picture>
+
 ## How it was done
 
 ```mermaid
@@ -138,19 +157,21 @@ flowchart LR
 | 📖 | [Data dictionary](docs/04_data_dictionary.md) | Raw → processed → dashboard layers, field meanings, glossary |
 | 🎯 | [Findings & recommendations](docs/05_findings_and_recommendations.md) | Answers to every question, opportunity matrix, 90-day plan with KPIs |
 | ⚖️ | [Decision log](docs/06_decision_log.md) | 9 analytical decisions with alternatives and rationale; open decisions |
-| 🔁 | [Replication playbook](docs/07_replicate_for_a_new_market.md) | Rerun the study for a new market (phase 2: the Cambodian border) |
+| 🔁 | [Replication playbook](docs/07_replicate_for_a_new_market.md) | Rerun the study for a new market |
+| 🌏 | [Phase 2: Cambodian border](docs/08_phase2_cambodia_border.md) | Seven towns ranked by a weighted score, demand signals, 12 sourced obstacles, 90-day Bavet plan |
 
 ## Run it
 
 Python 3.11+ and nothing else (standard library only).
 
 ```bash
-python run_pipeline.py              # rebuild every output and chart from the raw snapshot (~1 s)
-python -m unittest discover tests   # 10 acceptance checks traced to the requirements
-python run_pipeline.py --collect    # optional: re-collect Autocomplete and Trends first (~15 min)
+python run_pipeline.py              # rebuild both markets' outputs and charts from the raw snapshots (~1 s)
+python -m unittest discover tests   # 16 acceptance checks traced to the requirements
+python run_pipeline.py --market cambodia_border   # one market only
+python run_pipeline.py --collect    # optional: re-collect Autocomplete and Trends first (~20 min)
 ```
 
-On every push, CI rebuilds all outputs from `data/raw/`, fails if any published file changes, and runs the acceptance checks.
+On every push, CI rebuilds all outputs from the raw snapshots, fails if any published file changes, and runs the acceptance checks.
 
 <details>
 <summary><b>Repository layout</b></summary>
@@ -188,7 +209,8 @@ Each limitation, its effect and its mitigation are in [docs/03_methodology.md](d
 
 ## Next
 
-- [ ] **Phase 2:** the Cambodian border market, using the same pipeline and the config-only playbook
+- [x] **Phase 2:** the Cambodian border market: towns ranked, obstacles listed ([docs/08](docs/08_phase2_cambodia_border.md))
+- [ ] Phase 2 follow-ups: road distances, ATIGA duty rates for HS 4911/4819/9403, factory counts per town
 - [ ] Quarterly re-collection to track whether the priority-1 supply gaps close
 - [ ] Social-channel phase: Facebook and Zalo demand signals
 
