@@ -89,7 +89,7 @@ When Google cannot find enough relevant local businesses, it fills the list with
 
 ## Dashboards
 
-The same data, published as an 8-page Tableau workbook (snapshot 12 Dec 2026). Click any page for the full-size image.
+The same data, published as a Tableau workbook (8 public pages for phase 1, plus page 10 for the Cambodian border) (snapshot 12 Dec 2026). Click any page for the full-size image.
 
 | | |
 |:---:|:---:|
@@ -97,6 +97,7 @@ The same data, published as an 8-page Tableau workbook (snapshot 12 Dec 2026). C
 | [<img src="docs/img/dashboards/2_trends_regions.png" alt="Trends and regions" width="100%">](docs/img/dashboards/2_trends_regions.png)<br/>**2 · Trends & regions** — weekly seasonality, interest by old province | [<img src="docs/img/dashboards/3_competitors_prices.png" alt="Competitors and prices" width="100%">](docs/img/dashboards/3_competitors_prices.png)<br/>**3 · Competitors & prices** — top Maps businesses, public price list |
 | [<img src="docs/img/dashboards/4_google_maps_who_shows_up.png" alt="Google Maps who shows up" width="100%">](docs/img/dashboards/4_google_maps_who_shows_up.png)<br/>**4 · Google Maps** — visibility score and local-supply gap | [<img src="docs/img/dashboards/5_google_search_phrases_who_ranks.png" alt="Google Search phrases and who ranks" width="100%">](docs/img/dashboards/5_google_search_phrases_who_ranks.png)<br/>**5 · Google Search** — who ranks on page 1, what locals type |
 | [<img src="docs/img/dashboards/6_demand_ranking_timing.png" alt="Demand ranking and timing" width="100%">](docs/img/dashboards/6_demand_ranking_timing.png)<br/>**6 · Demand ranking & timing** — volume vs CPC, monthly peaks | [<img src="docs/img/dashboards/7_local_prices.png" alt="Local prices" width="100%">](docs/img/dashboards/7_local_prices.png)<br/>**7 · Local prices** — local suppliers first, national reference |
+| [<img src="docs/img/dashboards/10_cambodian_border.png" alt="Cambodian border" width="100%">](docs/img/dashboards/10_cambodian_border.png)<br/>**10 · Cambodian border (phase 2)** — town score, local suppliers, entry obstacles | |
 
 <sub>Two further pages (our position vs market, and where to play with customer overlay) use internal company data and are kept out of this public repository by design.</sub>
 

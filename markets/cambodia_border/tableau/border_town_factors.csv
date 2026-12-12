@@ -1,0 +1,36 @@
+﻿Town,Rank,Factor,Factor Order,Points,Max Points
+Bavet,1,Commercial size,1,24.7,25.0
+Bavet,1,Industrial zones,2,25.0,25.0
+Bavet,1,Access from Tay Ninh,3,20.0,20.0
+Bavet,1,Supply gap,4,10.1,15.0
+Bavet,1,Search signal,5,15.0,15.0
+Svay Rieng,2,Commercial size,1,22.0,25.0
+Svay Rieng,2,Industrial zones,2,0.0,25.0
+Svay Rieng,2,Access from Tay Ninh,3,16.5,20.0
+Svay Rieng,2,Supply gap,4,1.6,15.0
+Svay Rieng,2,Search signal,5,15.0,15.0
+Chantrea,3,Commercial size,1,0.0,25.0
+Chantrea,3,Industrial zones,2,0.0,25.0
+Chantrea,3,Access from Tay Ninh,3,15.8,20.0
+Chantrea,3,Supply gap,4,15.0,15.0
+Chantrea,3,Search signal,5,15.0,15.0
+Memot,4,Commercial size,1,23.9,25.0
+Memot,4,Industrial zones,2,0.0,25.0
+Memot,4,Access from Tay Ninh,3,12.0,20.0
+Memot,4,Supply gap,4,8.1,15.0
+Memot,4,Search signal,5,0.0,15.0
+Trapeang Phlong,5,Commercial size,1,13.2,25.0
+Trapeang Phlong,5,Industrial zones,2,0.0,25.0
+Trapeang Phlong,5,Access from Tay Ninh,3,16.0,20.0
+Trapeang Phlong,5,Supply gap,4,12.9,15.0
+Trapeang Phlong,5,Search signal,5,0.0,15.0
+Suong,6,Commercial size,1,22.6,25.0
+Suong,6,Industrial zones,2,0.0,25.0
+Suong,6,Access from Tay Ninh,3,5.4,20.0
+Suong,6,Supply gap,4,7.5,15.0
+Suong,6,Search signal,5,0.0,15.0
+Kampong Cham,7,Commercial size,1,25.0,25.0
+Kampong Cham,7,Industrial zones,2,0.0,25.0
+Kampong Cham,7,Access from Tay Ninh,3,0.0,20.0
+Kampong Cham,7,Supply gap,4,0.0,15.0
+Kampong Cham,7,Search signal,5,3.8,15.0

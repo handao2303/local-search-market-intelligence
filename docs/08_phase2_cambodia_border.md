@@ -8,7 +8,7 @@
 - **Google Search is not where this demand lives.** Not one of the 105 "service + town" probes returned a genuine Autocomplete suggestion, in Khmer, English or Vietnamese. Sales have to be direct, through factories and shops, and run on Facebook, TikTok and Messenger/Telegram.
 - **Product order for the border:** furniture, then printing, then packaging. Signage is an open field with no proven search demand. Corporate gifts are weakest.
 
-Data snapshot: 12 Dec 2026. Every number below is reproduced by `python run_pipeline.py --market cambodia_border` from the files in [`markets/cambodia_border/`](../markets/cambodia_border/).
+Data snapshot: 12 Dec 2026. Tableau page **10. Cambodian Border** shows the town score, the local suppliers and the obstacles, built from [`markets/cambodia_border/tableau/`](../markets/cambodia_border/tableau/). Every number below is reproduced by `python run_pipeline.py --market cambodia_border` from the files in [`markets/cambodia_border/`](../markets/cambodia_border/).
 
 ## 1. Candidate towns
 

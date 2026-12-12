@@ -27,7 +27,8 @@ MARKETS = {
     # phase 2: the Cambodian border market (markets/cambodia_border/)
     "cambodia_border": {
         "collect": ["border/collect_search_signals"],
-        "build": ["border/process_maps", "border/score_towns", "border/build_charts"],
+        "build": ["border/process_maps", "border/score_towns", "border/build_tableau_extracts",
+                  "border/build_charts"],
     },
 }
 
