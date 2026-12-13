@@ -6,6 +6,7 @@
 - **Enter Bavet first** (score 95/100), then **Svay Rieng town** (61). Serve both through the Moc Bai – Bavet international gate.
 - The Tbong Khmum towns (Memot, Trapeang Phlong, Suong) and Kampong Cham are a second wave.
 - **Google Search is not where this demand lives.** Not one of the 105 "service + town" probes returned a genuine Autocomplete suggestion, in Khmer, English or Vietnamese. Keyword Planner puts every keyword at 10–100 searches a month per border province, and has no data at all for Khmer-script keywords. Sales have to be direct, through factories and shops, and run on Facebook, TikTok and Messenger/Telegram.
+- **What people search most (ranked, section 2):** printing and banner printing lead with 120–1,200 searches a month across the three border provinces. General gifts, signage, furniture, packaging, uniforms and backdrops follow at 30–300 each. The corporate-gift items in the brief rank last: mugs 20–200, caps and notebooks 10–110, calendars 10–100, pens and menus 0–20.
 - **What to sell (prices, section 4):** Tay Ninh goods landed in Cambodia with an e-Form D undercut Cambodian asking prices on **9 of 13 products**.
   - Printing wins by +40% to +141%: banners, decals, flyers, business cards.
   - Made-to-measure furniture wins too: kitchen cabinets +144%, wardrobes +93%.
@@ -68,6 +69,34 @@ Reading the table:
 - **None of the six Khmer-script keywords has any data**, in any location, including Phnom Penh. Khmer speakers search these services by voice, in Latin script, or not on Google at all.
 - The Vietnamese keywords (*nội thất*, *in ấn*, *bảng hiệu*, *bao bì*, *quà tặng*) do register 10–100 in Svay Rieng: Vietnamese speakers around Bavet are a small but reachable audience.
 - Bavet and Chantrea cannot be targeted separately in Google Ads, which is one more reason not to plan the entry around search ads.
+
+**Demand ranked by product.** A second Keyword Planner run on 13 Dec 2026 added the 24 product keywords the brief names: logo caps, pens, notebooks, mugs, calendars, menus, backdrops, decals, umbrellas, tote bags and lanyards, in English and Vietnamese ([`keyword_planner_kh_items.csv`](../markets/cambodia_border/data/raw/keyword_planner_kh_items.csv)). With the first 36 keywords, that is 60 keywords in 5 locations.
+- [`rank_keywords.py`](../pipeline/border/rank_keywords.py) adds the three border provinces together and ranks every keyword ([`keyword_ranking_kh.csv`](../markets/cambodia_border/data/processed/keyword_ranking_kh.csv)).
+- It then ranks every product by its best keyword ([`item_demand_kh.csv`](../markets/cambodia_border/data/processed/item_demand_kh.csv)). A product is not ranked by the sum of its keywords, so that products probed with more keyword variants do not rank higher for that reason alone.
+
+![Products ranked by search demand in the border provinces](img/border-demand-light.svg)
+
+| Rank | Product | Best keyword | Searches/month, 3 border provinces | All Cambodia (best keyword) |
+|---:|---|---|---:|---:|
+| 1 | Printing (general) | *printing* | 120 – 1,200 | 1K – 10K |
+| 2 | Banner | *banner printing* | 120 – 1,200 | 100 – 1K |
+| 3 | Corporate gifts (general) | *gift* | 30 – 300 | 1K – 10K |
+| 4 | Signboard | *sign* | 30 – 300 | 1K – 10K |
+| 5 | Furniture (general) | *furniture* | 30 – 300 | 1K – 10K |
+| 6 | Packaging | *packaging* | 30 – 300 | 100 – 1K |
+| 7 | Uniform / T-shirt | *uniform* | 30 – 300 | 100 – 1K |
+| 8 | Backdrop | *backdrop* | 30 – 300 | 100 – 1K |
+| 9–16 | Paper bag, billboard, sofa, bed, business card, carton box, kitchen cabinet, wardrobe | | 30 – 300 each | 100 – 10K |
+| 17 | Sticker / decal | *sticker printing* | 20 – 210 | 10 – 100 |
+| 19 | Mug | *in ly* (Vietnamese) | 20 – 200 | 10 – 100 |
+| 20–21 | Logo cap, notebook | *custom caps*, *notebook printing* | 10 – 110 | 10 – 100 |
+| 23 | Calendar | *in lịch* (Vietnamese) | 10 – 100 | 10 – 100 |
+| 24–27 | Pen, menu, lanyard, umbrella | | 0 – 20 | 10 – 100 |
+
+Reading the ranking:
+- **Print services are what border buyers look for, not branded gift items.** *Banner printing* is the only product keyword that reaches 100–1K a month in a border province (Tbong Khmum).
+- **The gift items in the brief are almost never searched near the border.** Logo caps, pens, notebooks, calendars and menus get 0–110 searches a month across all three provinces combined. They show some demand only for Cambodia as a whole (10–100 each), which is mostly Phnom Penh. Sell them as add-ons to print and uniform orders, not as a lead product.
+- **Vietnamese keywords register near the border:** *in ly* (printed cups), *in lịch* (calendars), *in decal* and *backdrop sự kiện* each have 10–100 searches in Svay Rieng, the province that contains Bavet.
 
 **Industry order for the border.** This combines the Svay Rieng search index with the existing supply in section 3:
 1. **Wood furniture.** It has the strongest search signal (69). Six Vietnamese-named furniture shops already trade in Bavet (for example *Đồ gỗ nội thất Huế Trang*), which shows Cambodian buyers accept Vietnamese furniture.
@@ -136,7 +165,7 @@ Limits of this comparison:
 - Cambodian prices are Phnom Penh asking prices. Border towns are usually cheaper, so the gaps are an upper bound.
 - Specifications are matched by name and size, not checked for material and finish. Several furniture listings do not state the wood.
 - Four Cambodian rows come from deleted ads read in a search-engine copy, and three from search snippets only. Each is flagged in the `note` column.
-- No Cambodian price was found for ACP signboards with raised letters, 3D letters, menus, 5-ply cartons, logo caps, pens or notebooks.
+- No Cambodian price was found for ACP signboards with raised letters, 3D letters, menus, 5-ply cartons, logo caps, pens, notebooks or calendars. A second search on 13 Dec 2026 found no Khmer24 listing for these items. The one Phnom Penh promotional-gift printer with an online catalogue (PRINTLOGOKH) lists mugs, pens, notebooks and calendars at USD 0.00, which means price on request (obstacle O13). Southern Vietnam prices for these items are in Phase 1 ([`price_reference_local.csv`](../tableau/price_reference_local.csv)): logo caps VND 15–55K, event pens 12–25K, logo notebooks 45–85K per piece.
 
 ## 5. Town ranking
 
@@ -184,6 +213,7 @@ Full list, with evidence, mitigation and a source URL per row: [`obstacles.csv`]
 | O10 | Chinese-owned packaging plants already operate inside the Bavet SEZs | Medium | Compete on short runs, speed and Vietnamese-made furniture and signage, not on carton volume |
 | O11 | Bavet's casino economy is shrinking after the 2025–26 anti-scam crackdown (licences revoked, online gambling banned from Oct 2026) | Medium | Target factories, SEZ tenants and retail, not casinos and hotels |
 | O12 | *(Tailwind)* The Thai–Cambodian border closure moved imports to Vietnam. Vietnam–Cambodia trade reached USD 10.4bn in Jan–Nov 2025 (+12.7%). | Positive | Position the client as the reliable Vietnamese supplier for goods previously bought from Thailand |
+| O13 | Corporate gift items (logo caps, pens, notebooks, calendars) and menus have no public price in Cambodia, and almost nobody near the border searches for them (section 2) | Low | Quote them on request from a Khmer/English price sheet. Lead with printing, banners and decals, which people do search for. |
 
 ## 7. First 90 days (Bavet)
 

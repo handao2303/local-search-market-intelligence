@@ -115,10 +115,45 @@ town_names_km = { "Bavet" = "បាវិត", "Svay Rieng" = "ស្វាយ�
 # sees buckets such as "10 - 100"), so totals are reported as a low-high band.
 [keyword_planner.industry]
 "Wood Furniture" = ["furniture", "furniture shop", "wardrobe", "kitchen cabinet", "sofa", "bed", "office furniture", "គ្រឿង សង្ហារឹម", "ទូ ខោអាវ", "nội thất"]
-"Packaging Printing" = ["packaging", "carton box", "paper bag", "box packaging", "ប្រអប់ ក្រដាស", "bao bì"]
-"Corporate Gifts" = ["gift", "gift shop", "uniform", "t shirt printing", "កាដូ", "quà tặng"]
-"Signage & Advertising" = ["sign", "signage", "sign board", "billboard", "led sign", "ស្លាក សញ្ញា", "bảng hiệu"]
-"General Printing" = ["printing", "printing shop", "business card", "banner printing", "sticker printing", "បោះពុម្ព", "in ấn"]
+"Packaging Printing" = ["packaging", "carton box", "paper bag", "box packaging", "ប្រអប់ ក្រដាស", "bao bì", "tote bag printing"]
+"Corporate Gifts" = ["gift", "gift shop", "uniform", "t shirt printing", "កាដូ", "quà tặng",
+                     "cap printing", "custom caps", "hat printing", "in nón", "pen printing", "custom pens", "notebook printing", "in sổ tay",
+                     "mug printing", "in ly", "calendar printing", "in lịch", "umbrella printing", "lanyard printing", "promotional products", "corporate gifts"]
+"Signage & Advertising" = ["sign", "signage", "sign board", "billboard", "led sign", "ស្លាក សញ្ញា", "bảng hiệu", "backdrop", "backdrop printing", "backdrop sự kiện"]
+"General Printing" = ["printing", "printing shop", "business card", "banner printing", "sticker printing", "បោះពុម្ព", "in ấn",
+                      "decal printing", "vinyl sticker", "in decal", "menu printing"]
+
+# The item each keyword asks for, so demand can be ranked by product as well as by keyword
+# (pipeline/border/rank_keywords.py). The second Keyword Planner run (raw/keyword_planner_kh_items.csv,
+# 13 Dec 2026) added the items the manager named: caps, pens, notebooks, mugs, calendars, menus, backdrops, decals.
+[keyword_planner.item]
+"Furniture (general)" = ["furniture", "furniture shop", "គ្រឿង សង្ហារឹម", "nội thất"]
+"Wardrobe" = ["wardrobe", "ទូ ខោអាវ"]
+"Kitchen cabinet" = ["kitchen cabinet"]
+"Sofa" = ["sofa"]
+"Bed" = ["bed"]
+"Office furniture" = ["office furniture"]
+"Packaging (general)" = ["packaging", "box packaging", "ប្រអប់ ក្រដាស", "bao bì"]
+"Carton box" = ["carton box"]
+"Paper / tote bag" = ["paper bag", "tote bag printing"]
+"Corporate gifts (general)" = ["gift", "gift shop", "កាដូ", "quà tặng", "promotional products", "corporate gifts"]
+"Uniform / T-shirt" = ["uniform", "t shirt printing"]
+"Cap / hat" = ["cap printing", "custom caps", "hat printing", "in nón"]
+"Pen" = ["pen printing", "custom pens"]
+"Notebook" = ["notebook printing", "in sổ tay"]
+"Mug" = ["mug printing", "in ly"]
+"Calendar" = ["calendar printing", "in lịch"]
+"Umbrella" = ["umbrella printing"]
+"Lanyard" = ["lanyard printing"]
+"Signboard (general)" = ["sign", "signage", "sign board", "ស្លាក សញ្ញា", "bảng hiệu"]
+"Billboard" = ["billboard"]
+"LED sign" = ["led sign"]
+"Backdrop" = ["backdrop", "backdrop printing", "backdrop sự kiện"]
+"Printing (general)" = ["printing", "printing shop", "បោះពុម្ព", "in ấn"]
+"Business card" = ["business card"]
+"Banner" = ["banner printing"]
+"Sticker / decal" = ["sticker printing", "decal printing", "vinyl sticker", "in decal"]
+"Menu" = ["menu printing"]
 
 # ---------------------------------------------------------------------------------------------
 # Town score (docs/08 explains each factor). Weights sum to 1. Each factor is scaled 0-1 across

@@ -6,6 +6,8 @@ report/internal/
 # Tableau workbooks may embed extracts of internal data
 *.twbx
 *.hyper
+# ...except the public copy built by tools/make_public_workbook.py (internal pages removed)
+!tableau/public/*.twbx
 
 # Python
 __pycache__/

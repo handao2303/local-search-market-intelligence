@@ -1,0 +1,28 @@
+﻿rank,item,industry,keywords,best_keyword,border_searches_low,border_searches_high,border_searches_high_all_keywords,cambodia_high_best,tay_ninh_high_best
+1,Printing (general),General Printing,4,printing,120,1200,1620,10000,1000
+2,Banner,General Printing,1,banner printing,120,1200,1200,1000,100
+3,Corporate gifts (general),Corporate Gifts,6,gift,30,300,1140,10000,1000
+4,Signboard (general),Signage & Advertising,5,sign,30,300,1100,10000,1000
+5,Furniture (general),Wood Furniture,4,furniture,30,300,810,10000,1000
+6,Packaging (general),Packaging Printing,4,packaging,30,300,720,1000,1000
+7,Uniform / T-shirt,Corporate Gifts,2,uniform,30,300,510,1000,1000
+8,Backdrop,Signage & Advertising,3,backdrop,30,300,420,1000,1000
+9,Paper / tote bag,Packaging Printing,2,paper bag,30,300,330,1000,100
+10,Billboard,Signage & Advertising,1,billboard,30,300,300,10000,1000
+11,Sofa,Wood Furniture,1,sofa,30,300,300,10000,1000
+12,Bed,Wood Furniture,1,bed,30,300,300,1000,1000
+13,Business card,General Printing,1,business card,30,300,300,1000,100
+14,Carton box,Packaging Printing,1,carton box,30,300,300,1000,100
+15,Kitchen cabinet,Wood Furniture,1,kitchen cabinet,30,300,300,1000,100
+16,Wardrobe,Wood Furniture,2,wardrobe,30,300,300,1000,100
+17,Sticker / decal,General Printing,4,sticker printing,20,210,560,100,100
+18,Office furniture,Wood Furniture,1,office furniture,20,210,210,1000,100
+19,Mug,Corporate Gifts,2,in ly,20,200,220,100,100
+20,Cap / hat,Corporate Gifts,4,custom caps,10,110,150,100,100
+21,Notebook,Corporate Gifts,2,notebook printing,10,110,120,100,100
+22,LED sign,Signage & Advertising,1,led sign,10,110,110,100,100
+23,Calendar,Corporate Gifts,2,in lịch,10,100,110,100,100
+24,Pen,Corporate Gifts,2,pen printing,0,20,30,100,10
+25,Menu,General Printing,1,menu printing,0,20,20,100,100
+26,Lanyard,Corporate Gifts,1,lanyard printing,0,20,20,100,10
+27,Umbrella,Corporate Gifts,1,umbrella printing,0,10,10,100,10

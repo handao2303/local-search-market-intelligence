@@ -1,0 +1,61 @@
+﻿rank,keyword,language,industry,item,svay_rieng,tbong_khmum,kampong_cham,border_provinces_with_data,border_searches_low,border_searches_high,cambodia,competition_cambodia,tay_ninh_benchmark,collected
+1,printing,English,General Printing,Printing (general),10 – 100,100 – 1K,10 – 100,3,120,1200,1K – 10K,Low,100 – 1K,2026-12-12
+2,banner printing,English,General Printing,Banner,10 – 100,100 – 1K,10 – 100,3,120,1200,100 – 1K,Low,10 – 100,2026-12-12
+3,billboard,English,Signage & Advertising,Billboard,10 – 100,10 – 100,10 – 100,3,30,300,1K – 10K,Low,100 – 1K,2026-12-12
+4,furniture,English,Wood Furniture,Furniture (general),10 – 100,10 – 100,10 – 100,3,30,300,1K – 10K,Low,100 – 1K,2026-12-12
+5,gift,English,Corporate Gifts,Corporate gifts (general),10 – 100,10 – 100,10 – 100,3,30,300,1K – 10K,Low,100 – 1K,2026-12-12
+6,sign,English,Signage & Advertising,Signboard (general),10 – 100,10 – 100,10 – 100,3,30,300,1K – 10K,Low,100 – 1K,2026-12-12
+7,sofa,English,Wood Furniture,Sofa,10 – 100,10 – 100,10 – 100,3,30,300,1K – 10K,Low,100 – 1K,2026-12-12
+8,printing shop,English,General Printing,Printing (general),10 – 100,10 – 100,10 – 100,3,30,300,1K – 10K,Low,10 – 100,2026-12-12
+9,backdrop,English,Signage & Advertising,Backdrop,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,100 – 1K,2026-12-13
+10,bed,English,Wood Furniture,Bed,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,100 – 1K,2026-12-12
+11,nội thất,Vietnamese,Wood Furniture,Furniture (general),10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Medium,100 – 1K,2026-12-12
+12,packaging,English,Packaging Printing,Packaging (general),10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,100 – 1K,2026-12-12
+13,uniform,English,Corporate Gifts,Uniform / T-shirt,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,100 – 1K,2026-12-12
+14,business card,English,General Printing,Business card,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+15,carton box,English,Packaging Printing,Carton box,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+16,gift shop,English,Corporate Gifts,Corporate gifts (general),10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+17,kitchen cabinet,English,Wood Furniture,Kitchen cabinet,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+18,paper bag,English,Packaging Printing,Paper / tote bag,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+19,sign board,English,Signage & Advertising,Signboard (general),10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+20,signage,English,Signage & Advertising,Signboard (general),10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+21,wardrobe,English,Wood Furniture,Wardrobe,10 – 100,10 – 100,10 – 100,3,30,300,100 – 1K,Low,10 – 100,2026-12-12
+22,bao bì,Vietnamese,Packaging Printing,Packaging (general),10 – 100,10 – 100,10 – 100,3,30,300,10 – 100,Low,100 – 1K,2026-12-12
+23,quà tặng,Vietnamese,Corporate Gifts,Corporate gifts (general),10 – 100,10 – 100,10 – 100,3,30,300,10 – 100,Low,100 – 1K,2026-12-12
+24,office furniture,English,Wood Furniture,Office furniture,10 – 100,0 – 10,10 – 100,3,20,210,100 – 1K,Low,10 – 100,2026-12-12
+25,furniture shop,English,Wood Furniture,Furniture (general),10 – 100,0 – 10,10 – 100,3,20,210,10 – 100,Low,10 – 100,2026-12-12
+26,sticker printing,English,General Printing,Sticker / decal,0 – 10,10 – 100,10 – 100,3,20,210,10 – 100,Low,10 – 100,2026-12-12
+27,t shirt printing,English,Corporate Gifts,Uniform / T-shirt,10 – 100,0 – 10,10 – 100,3,20,210,10 – 100,Low,10 – 100,2026-12-12
+28,vinyl sticker,English,General Printing,Sticker / decal,0 – 10,10 – 100,10 – 100,3,20,210,10 – 100,Low,10 – 100,2026-12-13
+29,bảng hiệu,Vietnamese,Signage & Advertising,Signboard (general),10 – 100,10 – 100,—,2,20,200,10 – 100,—,100 – 1K,2026-12-12
+30,in ly,Vietnamese,Corporate Gifts,Mug,10 – 100,—,10 – 100,2,20,200,10 – 100,Low,10 – 100,2026-12-13
+31,in ấn,Vietnamese,General Printing,Printing (general),10 – 100,0 – 10,0 – 10,3,10,120,10 – 100,Low,100 – 1K,2026-12-12
+32,box packaging,English,Packaging Printing,Packaging (general),10 – 100,0 – 10,0 – 10,3,10,120,10 – 100,Low,10 – 100,2026-12-12
+33,corporate gifts,English,Corporate Gifts,Corporate gifts (general),10 – 100,0 – 10,0 – 10,3,10,120,10 – 100,Low,10 – 100,2026-12-13
+34,in decal,English,General Printing,Sticker / decal,10 – 100,0 – 10,0 – 10,3,10,120,10 – 100,Medium,10 – 100,2026-12-13
+35,promotional products,English,Corporate Gifts,Corporate gifts (general),10 – 100,0 – 10,0 – 10,3,10,120,10 – 100,Low,10 – 100,2026-12-13
+36,backdrop sự kiện,Vietnamese,Signage & Advertising,Backdrop,10 – 100,0 – 10,—,2,10,110,10 – 100,—,10 – 100,2026-12-13
+37,led sign,English,Signage & Advertising,LED sign,10 – 100,0 – 10,—,2,10,110,10 – 100,Low,10 – 100,2026-12-12
+38,custom caps,English,Corporate Gifts,Cap / hat,10 – 100,0 – 10,—,2,10,110,10 – 100,Low,0 – 10,2026-12-13
+39,notebook printing,English,Corporate Gifts,Notebook,0 – 10,10 – 100,—,2,10,110,10 – 100,Low,0 – 10,2026-12-13
+40,in lịch,Vietnamese,Corporate Gifts,Calendar,10 – 100,—,—,1,10,100,10 – 100,Low,10 – 100,2026-12-13
+41,tote bag printing,English,Packaging Printing,Paper / tote bag,0 – 10,0 – 10,0 – 10,3,0,30,10 – 100,Low,10 – 100,2026-12-13
+42,decal printing,English,General Printing,Sticker / decal,0 – 10,0 – 10,—,2,0,20,10 – 100,—,10 – 100,2026-12-13
+43,menu printing,English,General Printing,Menu,0 – 10,—,0 – 10,2,0,20,10 – 100,Low,10 – 100,2026-12-13
+44,cap printing,English,Corporate Gifts,Cap / hat,0 – 10,—,0 – 10,2,0,20,10 – 100,Low,0 – 10,2026-12-13
+45,hat printing,English,Corporate Gifts,Cap / hat,0 – 10,0 – 10,—,2,0,20,10 – 100,—,0 – 10,2026-12-13
+46,lanyard printing,English,Corporate Gifts,Lanyard,0 – 10,0 – 10,—,2,0,20,10 – 100,—,0 – 10,2026-12-13
+47,mug printing,English,Corporate Gifts,Mug,0 – 10,—,0 – 10,2,0,20,10 – 100,Low,0 – 10,2026-12-13
+48,pen printing,English,Corporate Gifts,Pen,0 – 10,0 – 10,—,2,0,20,10 – 100,Low,0 – 10,2026-12-13
+49,calendar printing,English,Corporate Gifts,Calendar,0 – 10,—,—,1,0,10,10 – 100,Low,10 – 100,2026-12-13
+50,in sổ tay,Vietnamese,Corporate Gifts,Notebook,0 – 10,—,—,1,0,10,10 – 100,—,10 – 100,2026-12-13
+51,backdrop printing,English,Signage & Advertising,Backdrop,0 – 10,—,—,1,0,10,10 – 100,Low,0 – 10,2026-12-13
+52,custom pens,English,Corporate Gifts,Pen,0 – 10,—,—,1,0,10,10 – 100,Medium,0 – 10,2026-12-13
+53,umbrella printing,English,Corporate Gifts,Umbrella,—,—,0 – 10,1,0,10,10 – 100,—,0 – 10,2026-12-13
+54,in nón,Vietnamese,Corporate Gifts,Cap / hat,—,—,—,0,0,0,0 – 10,—,10 – 100,2026-12-13
+55,កាដូ,Khmer,Corporate Gifts,Corporate gifts (general),—,—,—,0,0,0,—,—,—,2026-12-12
+56,គ្រឿង សង្ហារឹម,Khmer,Wood Furniture,Furniture (general),—,—,—,0,0,0,—,—,—,2026-12-12
+57,ទូ ខោអាវ,Khmer,Wood Furniture,Wardrobe,—,—,—,0,0,0,—,—,—,2026-12-12
+58,បោះពុម្ព,Khmer,General Printing,Printing (general),—,—,—,0,0,0,—,—,—,2026-12-12
+59,ប្រអប់ ក្រដាស,Khmer,Packaging Printing,Packaging (general),—,—,—,0,0,0,—,—,—,2026-12-12
+60,ស្លាក សញ្ញា,Khmer,Signage & Advertising,Signboard (general),—,—,—,0,0,0,—,—,—,2026-12-12

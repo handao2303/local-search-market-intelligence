@@ -106,5 +106,53 @@ class TestEvidence(unittest.TestCase):
         self.assertFalse([r["query_typed"] for r in rows if r["suggestions"] == ""])
 
 
+class TestDemandRanking(unittest.TestCase):
+    """What people search near the border, ranked by keyword and by product (pipeline/border/rank_keywords.py)."""
+
+    BUCKETS = {"0 – 10": (0, 10), "10 – 100": (10, 100), "100 – 1K": (100, 1000), "1K – 10K": (1000, 10000)}
+    BORDER = ["Svay Rieng", "Tbong Khmum", "Kampong Cham"]
+
+    def setUp(self):
+        self.raw = read_csv(RAW / "keyword_planner_kh.csv") + read_csv(RAW / "keyword_planner_kh_items.csv")
+        self.kw = read_csv(PROCESSED / "keyword_ranking_kh.csv")
+        self.items = read_csv(PROCESSED / "item_demand_kh.csv")
+
+    def test_manager_named_items_were_probed(self):
+        probed = {r["keyword"] for r in self.raw}
+        for k in ["cap printing", "pen printing", "notebook printing", "menu printing", "calendar printing",
+                  "backdrop", "decal printing", "banner printing", "sign board", "packaging", "furniture"]:
+            self.assertIn(k, probed)
+
+    def test_every_keyword_ranked_once_in_every_location(self):
+        self.assertEqual(sorted(r["keyword"] for r in self.kw), sorted({r["keyword"] for r in self.raw}))
+        self.assertEqual([int(r["rank"]) for r in self.kw], list(range(1, len(self.kw) + 1)))
+        per_kw = defaultdict(set)
+        for r in self.raw:
+            per_kw[r["keyword"]].add(r["location_key"])
+        self.assertTrue(all(len(v) == 5 for v in per_kw.values()), "each keyword needs 5 locations")
+
+    def test_border_band_recomputed_from_raw_and_sorted(self):
+        bands = defaultdict(lambda: [0, 0])
+        for r in self.raw:
+            if r["location_key"] in self.BORDER:
+                lo, hi = self.BUCKETS.get(r["avg_monthly_searches"], (0, 0))
+                bands[r["keyword"]][0] += lo
+                bands[r["keyword"]][1] += hi
+        for r in self.kw:
+            self.assertEqual([int(r["border_searches_low"]), int(r["border_searches_high"])], bands[r["keyword"]],
+                             r["keyword"])
+        highs = [int(r["border_searches_high"]) for r in self.kw]
+        self.assertEqual(highs, sorted(highs, reverse=True))
+
+    def test_product_demand_is_its_best_keyword(self):
+        best = defaultdict(int)
+        for r in self.kw:
+            best[r["item"]] = max(best[r["item"]], int(r["border_searches_high"]))
+        self.assertEqual(sorted(r["item"] for r in self.items), sorted(best))
+        for r in self.items:
+            self.assertEqual(int(r["border_searches_high"]), best[r["item"]], r["item"])
+        self.assertEqual([int(r["rank"]) for r in self.items], list(range(1, len(self.items) + 1)))
+
+
 if __name__ == "__main__":
     unittest.main()

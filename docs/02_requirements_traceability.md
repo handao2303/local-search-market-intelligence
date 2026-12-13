@@ -53,9 +53,11 @@ Every business question is traced through the analysis requirement, the metric, 
 | P2-04 | What stands in the way of entry? | Desk research, one source URL per row | — (curated raw file) | `markets/cambodia_border/data/raw/obstacles.csv` |
 | P2-05 | Can Tay Ninh goods compete on price once landed in Cambodia? | Khmer24 and shop price lists, phase-1 prices, ATIGA schedule | `border/build_price_competitiveness` | `price_competitiveness.csv` |
 | P2-06 | How many people search for these services in each border province? | Google Ads Keyword Planner and reach | `border/process_search_volume` | `search_volume_kh.csv` |
+| P2-07 | Which needs are highest? Rank keywords and products, including the items the brief names (caps, pens, notebooks, menus, calendars, backdrops, decals) | Keyword Planner, 60 keywords × 5 locations | `border/rank_keywords` | `keyword_ranking_kh.csv`, `item_demand_kh.csv` |
 
 Acceptance checks for phase 2 are in `tests/test_border.py`:
 - the score weights sum to 1;
 - the score equals the sum of the factor contributions, and each contribution stays within its cap;
 - supplier counts are reproduced independently from the card-level data;
-- every town fact and every obstacle cites a source.
+- every town fact and every obstacle cites a source;
+- every keyword is ranked once, its border band is recomputed from the raw file, and each product's demand equals its best keyword.

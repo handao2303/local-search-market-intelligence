@@ -36,16 +36,36 @@ Pages and Google Business Profiles therefore need district names (Tân An, Bến
 
 ## BQ2 · What are the prices?
 
-60 published price points, each with a source URL (`tableau/price_reference_local.csv`):
+60 published price points, each with a source URL (`tableau/price_reference_local.csv`).
 
-| Item | Local (Tay Ninh) | National reference |
-|---|---|---|
-| Hiflex signboard, finished | 250–350K VND/m² | 550–750K VND/m² (HCMC sellers targeting Bến Lức) |
-| Aluminium signboard, raised letters | 1.0–3.5M VND/m² | 0.75–1.5M VND/m² (pages targeting Long An) |
-| Stainless raised letters | 1.5–4.5M VND/m² | — |
-| Business cards (C300, laminated) | 100K / 500 cards; 240K / 2,000 | 35K/box at 10 boxes (Hanoi) |
-| Kitchen cabinet | — | 1.65M (MDF) to 9–11M (aluminium) per linear metre |
-| Cap with printed logo | — | 15–35K/piece by quantity |
+Every item named in the brief, with the local Tay Ninh price where one is published and the southern or national reference otherwise:
+
+| Brief item | Item | Local (Tay Ninh) | Reference (HCMC / Hanoi / service pages targeting Long An) |
+|---|---|---|---|
+| Wood furniture | Wardrobe | 5.5M VND (classified, Tay Ninh city) | 2.1–3.4M VND/m² made to measure (MFC to acrylic) |
+| Wood furniture | Wooden sofa set | 7.5–25M VND/set | — |
+| Wood furniture | Dining table + 6 chairs | 6.5M VND/set | — |
+| Wood furniture | Bed 1.6–1.8 m, engineered wood | — | 3.9–6.5M VND |
+| Wood furniture | Kitchen cabinet | — | 1.65M (MDF) to 9–11M (honeycomb aluminium) per linear metre |
+| Packaging printing | Carton box, 3-ply | — | 3,900–8,000 VND/box (30×20×20 to 40×30×30 cm) |
+| Packaging printing | Carton box, 5-ply 60×40×40 cm | — | 27,500–29,500 VND/box |
+| Packaging printing | Printed paper box 10×10×6 cm | — | 17,600 VND/box (100 pcs) |
+| Packaging printing | Printed paper / kraft bag | — | 4,100–6,200 VND/bag (1,000 pcs) |
+| Corporate gifts | Cap (nón) with printed logo | — | 15–35K VND/piece by quantity; embroidered 30–55K |
+| Corporate gifts | Pen (viết) with logo | — | 12–25K VND/piece |
+| Corporate gifts | Notebook (sổ) with logo | — | 45K (spiral) to 85K (hard cover) |
+| Corporate gifts | Mug with logo | — | 35–55K VND/piece |
+| General printing | Menu | — | 90–200K (plastic) to 350K (mounted on formex) per piece |
+| General printing | Business cards (C300, laminated) | 100K / 140K / 240K per order | 35K/box at 10 boxes (Hanoi) |
+| General printing | Decal labels / stickers | from 50K per order | PP decal 90–120K VND/m² |
+| Signage | Hiflex banner print | — | 25–45K VND/m² |
+| Signage | Backdrop, hiflex on frame | — | 100–120K VND/m² |
+| Signage | Hiflex signboard, finished | 250–350K VND/m² | 550–750K VND/m² (HCMC sellers targeting Bến Lức) |
+| Signage | Aluminium signboard, raised letters | 1.0–3.5M VND/m² | 0.75–1.5M VND/m² (pages targeting Long An) |
+| Signage | Stainless raised letters | 1.5–4.5M VND/m² | — |
+| Signage | Light box | — | 0.55–1.8M VND/m² |
+
+The client's own catalogue prices are kept in the file, labelled "Client-owned site", and excluded from the benchmark.
 
 **No supplier based in Long An publishes prices online.** Prices there are given only by phone or chat. Publishing a clear price list is in itself a differentiator.
 

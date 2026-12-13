@@ -8,6 +8,8 @@ Output: markets/cambodia_border/tableau/
   border_trends.csv          Google Trends index for the border provinces and Phnom Penh
   border_prices.csv          one row per product: Cambodian price vs landed Tay Ninh price
   border_search_volume.csv   Keyword Planner volume band per (location, industry)
+  border_item_demand.csv     products ranked by search demand in the three border provinces
+  border_keyword_ranking.csv keywords ranked by search demand in the three border provinces
 """
 from bcommon import CFG, MARKET, PROCESSED, RAW, read_csv, write_csv
 
@@ -66,6 +68,18 @@ def main() -> None:
         "Keywords with Data": r["keywords_with_data"], "Google Reach Users": r["reach_users"],
         "Per 10k Users Low": r["searches_per_10k_users_low"], "Per 10k Users High": r["searches_per_10k_users_high"],
     } for r in read_csv(PROCESSED / "search_volume_kh.csv")])
+    write_csv(OUT / "border_item_demand.csv", [{
+        "Rank": r["rank"], "Product": r["item"], "Industry": r["industry"], "Best Keyword": r["best_keyword"],
+        "Border Searches Low": r["border_searches_low"], "Border Searches High": r["border_searches_high"],
+        "Border Searches Mid": (int(r["border_searches_low"]) + int(r["border_searches_high"])) / 2,
+        "Cambodia High": r["cambodia_high_best"], "Tay Ninh High": r["tay_ninh_high_best"], "Keywords": r["keywords"],
+    } for r in read_csv(PROCESSED / "item_demand_kh.csv")])
+    write_csv(OUT / "border_keyword_ranking.csv", [{
+        "Rank": r["rank"], "Keyword": r["keyword"], "Language": r["language"], "Industry": r["industry"], "Product": r["item"],
+        "Svay Rieng": r["svay_rieng"], "Tbong Khmum": r["tbong_khmum"], "Kampong Cham": r["kampong_cham"],
+        "Border Searches Low": r["border_searches_low"], "Border Searches High": r["border_searches_high"],
+        "Cambodia": r["cambodia"], "Tay Ninh": r["tay_ninh_benchmark"],
+    } for r in read_csv(PROCESSED / "keyword_ranking_kh.csv")])
 
 
 if __name__ == "__main__":

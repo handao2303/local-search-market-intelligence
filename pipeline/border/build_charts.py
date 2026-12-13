@@ -3,6 +3,7 @@
 Output: docs/img/border-towns-{light,dark}.svg   town score with factor contributions
         docs/img/border-supply-{light,dark}.svg  relevant local suppliers per town and industry
         docs/img/border-prices-{light,dark}.svg  Cambodian asking price vs landed Tay Ninh price
+        docs/img/border-demand-{light,dark}.svg  products ranked by search demand in the border provinces
 """
 from bcommon import CFG, INDUSTRIES, PROCESSED, read_csv
 from build_readme_charts import THEMES, Svg, footer, header
@@ -117,12 +118,42 @@ def prices(t, mode):
     s.save(f"border-prices-{mode}.svg", "Price competitiveness of Tay Ninh goods in Cambodia")
 
 
+def demand(t, mode):
+    rows = read_csv(PROCESSED / "item_demand_kh.csv")
+    s = Svg(880, 150 + 26 * len(rows) + 40, t)
+    header(s, "What people search near the border: products ranked by monthly Google searches",
+           "Svay Rieng + Tbong Khmum + Kampong Cham provinces, best keyword per product · bar = Keyword Planner range")
+    L, R, T, C = 230, 680, 100, 815
+    top = max(int(r["border_searches_high"]) for r in rows)
+    X = lambda v: L + v / top * (R - L)
+    for v in range(0, top + 1, 300):
+        s.line(X(v), T - 6, X(v), T + 26 * len(rows), t["grid"])
+        s.text(X(v), T + 26 * len(rows) + 16, f"{v:,}", size=11, color=t["ink2"], anchor="middle")
+    s.text(C, T - 12, "all Cambodia", size=11, weight=600, color=t["ink2"], anchor="middle")
+    for i, r in enumerate(rows):
+        y = T + 26 * i
+        lo, hi = int(r["border_searches_low"]), int(r["border_searches_high"])
+        s.text(L - 12, y + 15, f"{r['rank']}. {r['item']}", size=12, weight=600, anchor="end")
+        if hi:
+            s.add(f'<rect x="{X(lo):.1f}" y="{y + 5}" width="{max(X(hi) - X(lo), 3):.1f}" height="14" rx="4" '
+                  f'fill="{t["s1"]}"/>')
+        s.text(X(hi) + 6, y + 16, f"{lo:,}-{hi:,}" if hi else "no data", size=11.5, color=t["ink"] if hi else t["ink2"])
+        c = int(r["cambodia_high_best"])
+        s.text(C, y + 16, f"up to {c:,}" if c else "no data", size=11.5, color=t["ink2"], anchor="middle")
+    s.text(24, s.h - 34, "Per province almost every keyword is 0-100 searches a month (only printing and banner printing "
+           "reach 100-1K, in Tbong Khmum). Khmer-script keywords return no data.", size=11, color=t["ink2"])
+    footer(s, "Source: Google Ads Keyword Planner, avg. monthly searches Dec 2025 - Nov 2026, 60 keywords, "
+              "collected 12-13 Dec 2026")
+    s.save(f"border-demand-{mode}.svg", "Products ranked by search demand in the Cambodian border provinces")
+
+
 def main():
     for mode, t in THEMES.items():
         towns(t, mode)
         supply(t, mode)
         prices(t, mode)
-    print("  wrote docs/img/border-*.svg (6 files)")
+        demand(t, mode)
+    print("  wrote docs/img/border-*.svg (8 files)")
 
 
 if __name__ == "__main__":
