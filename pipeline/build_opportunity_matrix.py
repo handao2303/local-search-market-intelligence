@@ -2,8 +2,12 @@
 
 Answers the decision question of the study by combining two public signals per industry x area:
   * DEMAND  - Keyword Planner monthly searches in the province (sum of range upper bounds);
-  * SUPPLY GAP - share of Google Maps results that are suppliers from OUTSIDE the searched area,
-    i.e. buyers searching locally are being sent elsewhere.
+  * SUPPLY GAP - share of organic Google Maps results that are suppliers from Ho Chi Minh City or
+    Binh Duong, i.e. buyers searching locally are sent outside the (merged) province. Suppliers from
+    the other half of the new province are not counted as a gap: since the 2025 merger they are local.
+
+Note: Keyword Planner treats the merged province as one location, so DEMAND is the same number for
+the Tay Ninh and Long An rows of an industry; only the supply gap differs between them.
 
 Rule (decision D-07, thresholds in config/survey.toml [opportunity]):
   gap >= threshold and demand >= median  -> 1 - Enter now
@@ -19,7 +23,9 @@ Output: tableau/opportunity_matrix.csv (public) and tableau/internal/opportunity
 import statistics
 from collections import defaultdict
 
-from common import AREAS, CFG, INDUSTRIES, INTERNAL, PROCESSED, TABLEAU, read_csv, write_csv
+from common import AREAS, CFG, INDUSTRIES, INTERNAL, PROCESSED, TABLEAU, maps_result_type, read_csv, write_csv
+
+GAP_COL = "HCMC-Binh Duong Share"
 
 GAP = CFG["opportunity"]["gap_threshold"]
 SHORT = {"Wood Furniture": "Wood", "Packaging Printing": "Packaging", "Corporate Gifts": "Corporate",
@@ -47,9 +53,11 @@ def main() -> None:
 
     total, outside = defaultdict(int), defaultdict(int)
     for r in read_csv(PROCESSED / "google_maps_results.csv"):
+        if r["sponsored"] == "Y":
+            continue
         key = (r["industry"], r["search_area"])
         total[key] += 1
-        outside[key] += r["sponsored"] == "N" and r["in_search_area"] == "N"  # same rule as the Maps dashboard
+        outside[key] += maps_result_type(r) == "HCMC / Binh Duong"  # same rule as the Maps dashboard
 
     rows = []
     for ind in INDUSTRIES:
@@ -62,14 +70,14 @@ def main() -> None:
                          "Label": f"{SHORT.get(ind['name'], ind['name'])} · {area_code(area['label'])}",
                          "Market Search Volume (upper bound, /month)": demand[ind["name"]],
                          "Max CPC (VND)": cpc[ind["name"]],
-                         "Out-of-province Share": gap,
+                         GAP_COL: gap,
                          "Priority": priority(gap, demand[ind["name"]], median)})
     rows.sort(key=lambda r: (r["Priority"], -r["Market Search Volume (upper bound, /month)"]))
     write_csv(TABLEAU / "opportunity_matrix.csv", rows)
     print(f"   demand median = {median}, gap threshold = {GAP:.0%}")
     for r in rows:
         print(f"   {r['Priority']:<32} {r['Label']:<14} demand {r['Market Search Volume (upper bound, /month)']:>5}"
-              f"  gap {r['Out-of-province Share']:.0%}")
+              f"  gap {r[GAP_COL]:.0%}")
 
     internal = INTERNAL / "customers_by_industry.csv"
     if internal.exists():  # optional confidential overlay, written to a git-ignored folder

@@ -1,34 +1,39 @@
 ﻿Industry,Search Area,Result Type,Results,Share
-Packaging Printing,Tay Ninh (old),Sponsored (ad),1,0.02
-Packaging Printing,Tay Ninh (old),Local & relevant,12,0.235
-Packaging Printing,Tay Ninh (old),Outside the province,38,0.745
-Signage & Advertising,Tay Ninh (old),Sponsored (ad),7,0.05
-Signage & Advertising,Tay Ninh (old),Local & relevant,80,0.567
-Signage & Advertising,Tay Ninh (old),Outside the province,48,0.34
-Signage & Advertising,Tay Ninh (old),Local but off-topic,6,0.043
+Packaging Printing,Tay Ninh (old),Local & relevant,12,0.24
+Packaging Printing,Tay Ninh (old),HCMC / Binh Duong,27,0.54
+Packaging Printing,Tay Ninh (old),Other half of new province,11,0.22
+Signage & Advertising,Tay Ninh (old),Local & relevant,80,0.597
+Signage & Advertising,Tay Ninh (old),Other half of new province,35,0.261
+Signage & Advertising,Tay Ninh (old),Local but off-topic,6,0.045
+Signage & Advertising,Tay Ninh (old),HCMC / Binh Duong,13,0.097
 Corporate Gifts,Long An (old),Local & relevant,7,0.074
-Corporate Gifts,Long An (old),Outside the province,77,0.811
+Corporate Gifts,Long An (old),Other half of new province,16,0.168
 Corporate Gifts,Long An (old),Local but off-topic,11,0.116
+Corporate Gifts,Long An (old),HCMC / Binh Duong,61,0.642
 Wood Furniture,Tay Ninh (old),Local & relevant,165,0.74
-Wood Furniture,Tay Ninh (old),Outside the province,47,0.211
+Wood Furniture,Tay Ninh (old),Other half of new province,38,0.17
+Wood Furniture,Tay Ninh (old),HCMC / Binh Duong,9,0.04
 Wood Furniture,Tay Ninh (old),Local but off-topic,11,0.049
-Wood Furniture,Long An (old),Sponsored (ad),2,0.012
-Wood Furniture,Long An (old),Local & relevant,65,0.38
-Wood Furniture,Long An (old),Outside the province,104,0.608
-Signage & Advertising,Long An (old),Local & relevant,41,0.272
-Signage & Advertising,Long An (old),Outside the province,106,0.702
+Wood Furniture,Long An (old),Local & relevant,65,0.385
+Wood Furniture,Long An (old),Other half of new province,27,0.16
+Wood Furniture,Long An (old),HCMC / Binh Duong,77,0.456
+Signage & Advertising,Long An (old),Local & relevant,41,0.275
+Signage & Advertising,Long An (old),HCMC / Binh Duong,82,0.55
+Signage & Advertising,Long An (old),Other half of new province,24,0.161
 Signage & Advertising,Long An (old),Local but off-topic,2,0.013
-Signage & Advertising,Long An (old),Sponsored (ad),2,0.013
 General Printing,Long An (old),Local but off-topic,94,0.492
-General Printing,Long An (old),Outside the province,78,0.408
+General Printing,Long An (old),Other half of new province,47,0.246
+General Printing,Long An (old),Unknown location,2,0.01
+General Printing,Long An (old),HCMC / Binh Duong,29,0.152
 General Printing,Long An (old),Local & relevant,19,0.099
 Corporate Gifts,Tay Ninh (old),Local & relevant,23,0.24
-Corporate Gifts,Tay Ninh (old),Outside the province,11,0.115
+Corporate Gifts,Tay Ninh (old),HCMC / Binh Duong,7,0.073
 Corporate Gifts,Tay Ninh (old),Local but off-topic,62,0.646
-General Printing,Tay Ninh (old),Local & relevant,37,0.311
-General Printing,Tay Ninh (old),Sponsored (ad),2,0.017
-General Printing,Tay Ninh (old),Local but off-topic,74,0.622
-General Printing,Tay Ninh (old),Outside the province,6,0.05
+Corporate Gifts,Tay Ninh (old),Other half of new province,4,0.042
+General Printing,Tay Ninh (old),Local & relevant,37,0.316
+General Printing,Tay Ninh (old),Local but off-topic,74,0.632
+General Printing,Tay Ninh (old),Other half of new province,3,0.026
+General Printing,Tay Ninh (old),HCMC / Binh Duong,3,0.026
 Packaging Printing,Long An (old),Local & relevant,19,0.345
-Packaging Printing,Long An (old),Outside the province,35,0.636
+Packaging Printing,Long An (old),HCMC / Binh Duong,35,0.636
 Packaging Printing,Long An (old),Local but off-topic,1,0.018

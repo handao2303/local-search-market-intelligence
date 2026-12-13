@@ -19,7 +19,7 @@ Public Google data only · one command to reproduce · ready to rerun for a new 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/headline-dark.svg">
-  <img alt="9 of the 16 most-searched keywords are furniture terms; 81% of Google Maps results for corporate gifts in Long An are out-of-province suppliers; 1 ad across 28 Google result pages; top cost per click 55.5K VND" src="docs/img/headline-light.svg" width="100%">
+  <img alt="9 of the 16 most-searched keywords are furniture terms; 64% of Google Maps results for corporate gifts in Long An are Ho Chi Minh City or Binh Duong suppliers; 1 ad across 28 Google result pages; top cost per click 55.5K VND" src="docs/img/headline-light.svg" width="100%">
 </picture>
 
 ## The problem
@@ -37,16 +37,19 @@ In 2025 Vietnam merged the provinces of **Tay Ninh** and **Long An**. For a smal
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/opportunity-dark.svg">
-  <img alt="Scatter of 10 industry-area cells: furniture, signage and corporate gifts in Long An sit in the Enter-now quadrant (supply gap at least 60% and demand at least the median); packaging in both areas has a high gap but lower demand" src="docs/img/opportunity-light.svg" width="100%">
+  <img alt="Scatter of 10 industry-area cells: corporate gifts in Long An is the only cell in the Enter-now quadrant (at least 60% of Maps results from HCMC or Binh Duong and demand at least the median); packaging in Long An has the same gap but lower demand; furniture and signage in Long An sit just below the gap threshold at 46% and 55%" src="docs/img/opportunity-light.svg" width="100%">
 </picture>
 
 | Priority | Where | Why |
 |---|---|---|
-| 🟦 **1 · Enter now** | **Wood furniture · Long An** | Biggest demand (9 of the 16 most-searched keywords); 61% of Maps results send buyers out of the province |
-| 🟦 **1 · Enter now** | **Signage · Long An** | 70% of Maps results are out-of-province; only one strong local player (39 reviews) |
-| 🟦 **1 · Enter now** | **Corporate gifts · Long An** | 81% out-of-province; the most valuable clicks of the study (`in lịch tết` ≈ 55.5K VND/click) |
-| 🟧 2 · Build presence | Packaging · both areas | 64–75% gap; B2B demand led by `thùng carton`, the #1 keyword |
+| 🟦 **1 · Enter now** | **Corporate gifts · Long An** | 64% of Maps results are HCMC or Binh Duong suppliers; the most valuable clicks of the study (`in lịch tết` ≈ 55.5K VND/click) |
+| 🟧 2 · Build presence | Packaging · Long An | Same 64% gap, smaller demand; `thùng carton` is in the top search band |
+| ⬜ 3 · Differentiate, close to the line | **Furniture · Long An**, **Signage · Long An** | The largest demand (9 of the 16 most-searched keywords are furniture), with 46% and 55% of Maps results from HCMC or Binh Duong; Tay Ninh suppliers already take another 16% |
 | ⬜ 3 · Differentiate | Furniture, signage, gifts · Tay Ninh | High demand, but already served locally |
+
+> **Why "HCMC or Binh Duong" and not "out of province".** Tay Ninh and Long An merged in July 2025, so a Tay Ninh supplier in a Long An search is now in the same province, though 100+ km away. The gap counts only suppliers from Ho Chi Minh City and Binh Duong. Search demand cannot be split between the two old provinces (Google Ads treats them as one location), so the two areas differ only on the Maps axis.
+>
+> The public rule above uses market data only. In the client's internal edition, furniture and signage in Long An move up to priority 1, because they bring most of the client's revenue and their keywords are cheap.
 
 > **How:** Google Maps profiles and district landing pages first, ads second, because paid competition is almost absent (1 ad across 28 result pages). Time each campaign to its peak. The full findings, price benchmarks and **90-day plan with KPIs** are in [docs/05_findings_and_recommendations.md](docs/05_findings_and_recommendations.md).
 
@@ -70,14 +73,14 @@ Buyers also type the **district**, not only the province: `in ấn bến lức`,
 
 Campaign calendar: **Aug** packaging · **Sep** furniture and Tết gifts · **Oct** signage · **Feb** furniture and signage.
 
-### BQ3 · Long An buyers are sent out of the province
+### BQ3 · Long An buyers are sent to Ho Chi Minh City suppliers
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/supply-gap-dark.svg">
-  <img alt="Grouped bars: share of Google Maps results outside the searched province. Long An: corporate gifts 81%, signage 70%, packaging 64%, furniture 61%, general printing 41%. Tay Ninh: 12%, 34%, 74%, 21%, 5%" src="docs/img/supply-gap-light.svg" width="100%">
+  <img alt="Grouped bars: share of organic Google Maps results that are Ho Chi Minh City or Binh Duong suppliers. Long An: corporate gifts 64%, packaging 64%, signage 55%, furniture 46%, general printing 15%. Tay Ninh: 7%, 54%, 10%, 4%, 3%" src="docs/img/supply-gap-light.svg" width="100%">
 </picture>
 
-When Google cannot find enough relevant local businesses, it fills the list with Ho Chi Minh City suppliers. In Long An this happens for 4 of the 5 industries. Most Maps leaders have **fewer than 40 reviews**, so the bar for entering is low.
+When Google cannot find enough relevant local businesses, it fills the list with Ho Chi Minh City suppliers. In Long An this happens for 4 of the 5 industries (46–64% of results). In Tay Ninh the gap is of a different kind: 65% of corporate-gift results are shops that do not make gifts. Most Maps leaders have **fewer than 40 reviews**, so the bar for entering is low.
 
 ### BQ2 · Prices
 
@@ -94,12 +97,12 @@ A survey is only useful if it describes the market the business actually sells i
 | Check | Verdict |
 |---|---|
 | The order export is complete | ✅ order count and closed revenue match the order system's own statistics page |
-| Search demand points to revenue | ✅ furniture, the most searched industry, is also the client's largest revenue line |
+| Search demand points to revenue | ✅ consistent: furniture, the most searched industry, is also the client's largest revenue line |
 | The survey's prices are real | ✅ 4 of 5 products the client sold (wardrobe, light box, raised-letter board, menu book) are priced inside the survey range; laminated menu sheets sit below it, a low-end product no competitor publishes |
-| The Long An gap is real | ✅ almost none of the client's orders come from Long An, where 61–81% of Maps results are out-of-province suppliers |
+| The Long An gap is real | ⏳ not testable yet: the client has never marketed in Long An, so its few Long An orders say nothing about local supply |
 | The survey covers what the client sells | ⚠️ stamps and printed plastic cups were missing; 20 keywords were added on 13 Dec 2026 ([`keyword_planner_addon_2026-12-13.csv`](data/raw/keyword_planner_addon_2026-12-13.csv)) and do not change the ranking |
 | Orders follow the search season | ⚠️ furniture orders peak one month after the October search peak; three months of orders are a signal, not proof |
-| Searched but not yet sold | 💡 corporate gifts are 14% of search demand and not yet a client product line: the largest cross-sell opportunity |
+| Searched but not yet sold | 💡 `quà tặng doanh nghiệp` is in the top search band, and corporate gifts are not yet a client product line: the largest cross-sell opportunity |
 
 The full check is page 11 of the Tableau workbook and an internal report; both stay private ([details](docs/09_brief_checklist.md#checked-against-the-clients-real-orders)).
 
@@ -132,7 +135,7 @@ The same method, applied to the seven Cambodian towns opposite Tay Ninh's border
   - Keyword Planner shows 10–100 searches a month per keyword in each border province.
   - Khmer-script keywords have no data anywhere.
   - Sell directly and through Facebook, TikTok and Telegram.
-- **What is searched most:** printing and banner printing (120–1,200 searches a month across the three border provinces), then gifts, signage, furniture, packaging, uniforms and backdrops (30–300 each). The gift items in the brief rank last: mugs, logo caps, notebooks and calendars get 10–200; pens and menus 0–20.
+- **What is searched most:** printing and banner printing (120–1,200 searches a month across the three border provinces), then gifts, signage, furniture, packaging, uniforms and backdrops (30–300 each). The gift items in the brief rank last: mugs, logo caps, notebooks and calendars get 10–200; pens and menus 0–20. Caveat: the lead comes from Tbong Khmum (100–1K for printing and banner printing). In Svay Rieng, the province around Bavet, every product keyword sits in the same 10–100 band, so search cannot rank products where the company would enter first: lead there on landed-price advantage instead.
 - **Tay Ninh can win on price for printing and made-to-measure furniture.**
   - Landed in Cambodia with an e-Form D (0% duty, 10% VAT, 10% border cost), Tay Ninh goods undercut Phnom Penh asking prices on 9 of 13 products.
   - Wins: banners +141%, flyers +114%, kitchen cabinets +144%, wardrobes +93%.

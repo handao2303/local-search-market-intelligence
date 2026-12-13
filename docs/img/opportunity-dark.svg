@@ -2,7 +2,7 @@
 <title>Opportunity matrix</title>
 <rect width="880" height="540" rx="8" fill="#0d1117"/>
 <text x="24.0" y="34.0" font-size="17" font-weight="600" fill="#efefef" text-anchor="start">Opportunity matrix: local demand vs supply gap, by industry and area</text>
-<text x="24.0" y="56.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start">x = share of Google Maps results that are suppliers outside the searched province · y = monthly searches (sum of band upper bounds)</text>
+<text x="24.0" y="56.0" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start">x = share of organic Google Maps results that are HCMC / Binh Duong suppliers · y = monthly searches (sum of band upper bounds)</text>
 <line x1="84.0" y1="472.0" x2="840.0" y2="472.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
 <text x="74.0" y="476.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="end">0</text>
 <line x1="84.0" y1="383.0" x2="840.0" y2="383.0" stroke="#303030" stroke-width="1" stroke-linecap="round"/>
@@ -20,7 +20,7 @@
 <text x="688.8" y="492.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">80%</text>
 <text x="840.0" y="492.0" font-size="11.5" font-weight="400" fill="#9c9c9c" text-anchor="middle">100%</text>
 <line x1="84.0" y1="472.0" x2="840.0" y2="472.0" stroke="#474747" stroke-width="1" stroke-linecap="round"/>
-<text x="462.0" y="512.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Out-of-province share of Google Maps results (supply gap)</text>
+<text x="462.0" y="512.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">HCMC / Binh Duong share of Google Maps results (supply gap)</text>
 <text transform="translate(26,294.0) rotate(-90)" font-size="12" fill="#9c9c9c" text-anchor="middle">Monthly searches</text>
 <rect x="537.6" y="116" width="302.4" height="259.2" fill="#338ced" fill-opacity="0.07"/>
 <line x1="537.6" y1="116.0" x2="537.6" y2="472.0" stroke="#474747" stroke-width="1.2" stroke-linecap="round"/>
@@ -28,27 +28,27 @@
 <text x="832.0" y="134.0" font-size="12" font-weight="700" fill="#efefef" text-anchor="end">ENTER NOW</text>
 <text x="832.0" y="150.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">gap ≥ 60% and demand ≥ median</text>
 <text x="531.6" y="464.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">60% gap</text>
-<text x="531.6" y="369.2" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">median demand 2,720</text>
-<circle cx="543.6" cy="130.2" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
-<text x="543.6" y="116.2" font-size="12" font-weight="600" fill="#efefef" text-anchor="middle">Furniture · Long An</text>
-<circle cx="614.7" cy="329.6" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
-<text x="614.7" y="315.6" font-size="12" font-weight="600" fill="#efefef" text-anchor="middle">Signage · Long An</text>
-<circle cx="697.1" cy="375.2" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
-<text x="697.1" y="361.2" font-size="12" font-weight="600" fill="#efefef" text-anchor="middle">Corporate gifts · Long An</text>
-<circle cx="647.2" cy="418.6" r="7" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
-<text x="647.2" y="404.6" font-size="12" font-weight="400" fill="#efefef" text-anchor="middle">Packaging · Tay Ninh</text>
+<text x="288.1" y="369.2" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="start">median demand 2,720</text>
+<circle cx="569.4" cy="375.2" r="7" fill="#338ced" stroke="#0d1117" stroke-width="2"/>
+<text x="569.4" y="361.2" font-size="12" font-weight="600" fill="#efefef" text-anchor="middle">Corporate gifts · Long An</text>
 <circle cx="564.8" cy="418.6" r="7" fill="#e76624" stroke="#0d1117" stroke-width="2"/>
 <text x="564.8" y="440.6" font-size="12" font-weight="400" fill="#efefef" text-anchor="middle">Packaging · Long An</text>
-<circle cx="243.5" cy="130.2" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
-<text x="243.5" y="116.2" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Furniture · Tay Ninh</text>
-<circle cx="341.0" cy="329.6" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
-<text x="341.0" y="315.6" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Signage · Tay Ninh</text>
-<circle cx="170.9" cy="375.2" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
-<text x="170.9" y="361.2" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">Corporate gifts · Tay Ninh</text>
-<circle cx="121.8" cy="415.0" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
-<text x="121.8" y="401.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">General printing · Tay Ninh</text>
-<circle cx="392.4" cy="415.0" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
-<text x="392.4" y="401.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">General printing · Long An</text>
+<circle cx="114.2" cy="130.2" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="114.2" y="116.2" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">Furniture · Tay Ninh</text>
+<circle cx="428.7" cy="130.2" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="428.7" y="116.2" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Furniture · Long An</text>
+<circle cx="157.3" cy="329.6" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="157.3" y="315.6" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Signage · Tay Ninh</text>
+<circle cx="499.8" cy="329.6" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="499.8" y="315.6" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Signage · Long An</text>
+<circle cx="139.2" cy="375.2" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="139.2" y="361.2" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">Corporate gifts · Tay Ninh</text>
+<circle cx="103.7" cy="415.0" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="103.7" y="439.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">General printing · Tay Ninh</text>
+<circle cx="198.9" cy="415.0" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="198.9" y="401.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">General printing · Long An</text>
+<circle cx="492.2" cy="418.6" r="7" fill="#5c5c5c" stroke="#0d1117" stroke-width="2"/>
+<text x="492.2" y="404.6" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="middle">Packaging · Tay Ninh</text>
 <circle cx="90" cy="76" r="6" fill="#338ced"/>
 <text x="102.0" y="80.0" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">1 · Enter now</text>
 <circle cx="207.36" cy="76" r="6" fill="#e76624"/>

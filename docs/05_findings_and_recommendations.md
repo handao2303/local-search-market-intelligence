@@ -4,7 +4,7 @@
 
 ## Answer in one paragraph
 
-Search demand in the merged Tay Ninh province is led by **furniture**: 9 of the 16 keywords searched 100–1K times a month are furniture terms. Paid competition on Google is almost absent: 1 ad on 28 result pages. In **Long An**, buyers who search locally for corporate gifts, signage and furniture are mostly shown suppliers from outside the province: 81%, 70% and 61% of Google Maps results. Long An is therefore the place to enter first, through Google Maps profiles and Google Search, before buying ads. In Tay Ninh the same products are already served locally, so the client must compete on differentiation there, not on presence.
+Search demand in the merged Tay Ninh province is led by **furniture**: 9 of the 16 keywords searched 100–1K times a month are furniture terms. Paid competition on Google is almost absent: 1 ad on 28 result pages. In **Long An**, buyers who search locally for corporate gifts, packaging, signage and furniture are shown many suppliers from Ho Chi Minh City or Binh Duong: 64%, 64%, 55% and 46% of organic Google Maps results. Long An is therefore the place to enter first, through Google Maps profiles and Google Search, before buying ads. In Tay Ninh the same products are already served locally, so the client must compete on differentiation there, not on presence.
 
 ---
 
@@ -12,7 +12,7 @@ Search demand in the merged Tay Ninh province is led by **furniture**: 9 of the 
 
 **1. Furniture carries the demand.**
 - 16 keywords reach 100–1K searches/month in the new province. 9 of them are furniture: `nội thất long an`, `tủ bếp`, `nội thất tây ninh`, `đồ gỗ`, `nội thất`, `tủ quần áo`, `thiết kế nội thất`, `thi công nội thất`, `giường gỗ`.
-- `thùng carton` (B2B packaging) is the single most searched term.
+- 16 keywords share the top band (100–1K a month), `thùng carton` (B2B packaging) among them. Google gives bands, not counts, so the order inside the band is not a ranking.
 - `nội thất long an` ranks #3 with **low** advertiser competition.
 
 **2. Specific print jobs are small searches with the highest click value.**
@@ -88,15 +88,20 @@ The client's own catalogue prices are kept in the file, labelled "Client-owned s
 
 Most leaders have **fewer than 40 reviews**, so a steady flow of genuine reviews is enough to compete with them.
 
-**7. Long An is under-served locally.** Share of Google Maps results that are suppliers from outside the searched province:
+**7. Long An is under-served locally.** Where the organic Google Maps results sit (sponsored pins excluded). "Other half" is a Tay Ninh supplier in a Long An search, or the reverse: the same province since the July 2025 merger, but 100+ km away, so it is not counted as a gap.
 
-| Industry | Tay Ninh | Long An |
-|---|---|---|
-| Corporate gifts | 12% | **81%** |
-| Signage & advertising | 34% | **70%** |
-| Wood furniture | 21% | **61%** |
-| Packaging printing | **75%** | **64%** |
-| General printing | 5% *(62% off-topic)* | 41% *(49% off-topic)* |
+| Search area · industry | Local, right trade | Local, off-topic | Other half of new province | **HCMC / Binh Duong** |
+|---|---|---|---|---|
+| Long An · Corporate gifts | 7% | 12% | 17% | **64%** |
+| Long An · Packaging printing | 35% | 2% | 0% | **64%** |
+| Long An · Signage & advertising | 28% | 1% | 16% | **55%** |
+| Long An · Wood furniture | 38% | 0% | 16% | **46%** |
+| Long An · General printing | 10% | 49% | 25% | 15% |
+| Tay Ninh · Corporate gifts | 24% | **65%** | 4% | 7% |
+| Tay Ninh · General printing | 32% | 63% | 3% | 3% |
+| Tay Ninh · Packaging printing | 24% | 0% | 22% | **54%** |
+| Tay Ninh · Signage & advertising | 60% | 4% | 26% | 10% |
+| Tay Ninh · Wood furniture | 74% | 5% | 17% | 4% |
 
 A high off-topic share in printing means local printers have not set the right Google Maps category, which is a quick fix for any competitor.
 
@@ -104,17 +109,19 @@ A high off-topic share in printing means local printers have not set the right G
 
 ## DQ · Where to compete first: opportunity matrix
 
-Rule (D-07): **supply gap ≥ 60 %** and **demand ≥ median industry demand** gives *Enter now*. The full output is in `tableau/opportunity_matrix.csv`.
+Rule (D-07): **supply gap ≥ 60 %** (share of organic Maps results from HCMC or Binh Duong) and **demand ≥ median industry demand** gives *Enter now*. Demand is the same for both areas of an industry, because Google Ads cannot split the merged province. The full output is in `tableau/opportunity_matrix.csv`.
 
 | Priority | Industry × area | Demand (Σ upper bounds/month) | Supply gap |
 |---|---|---|---|
-| **1 · Enter now** | Wood furniture · Long An | 9,600 | 61% |
-| **1 · Enter now** | Signage · Long An | 4,000 | 70% |
-| **1 · Enter now** | Corporate gifts · Long An | 2,720 (top CPC) | 81% |
-| 2 · Build presence | Packaging · Tay Ninh | 1,500 | 75% |
+| **1 · Enter now** | Corporate gifts · Long An | 2,720 (top CPC) | 64% |
 | 2 · Build presence | Packaging · Long An | 1,500 | 64% |
-| 3 · Compete on differentiation | Furniture, Signage, Corporate gifts · Tay Ninh | high | 12–34% |
-| 4 · Monitor | General printing · both | 1,600 | 5–41% |
+| 3 · Compete on differentiation | Signage · Long An | 4,000 | 55% (just below the line) |
+| 3 · Compete on differentiation | Wood furniture · Long An | 9,600 | 46% (just below the line) |
+| 3 · Compete on differentiation | Furniture, Signage, Corporate gifts · Tay Ninh | high | 4–10% |
+| 4 · Monitor | Packaging · Tay Ninh | 1,500 | 54% |
+| 4 · Monitor | General printing · both | 1,600 | 3–15% |
+
+Furniture and signage in Long An carry the largest demand and miss the 60% line by a few points. In practice they are the next markets to open after gifts; the client's internal edition puts them first because of its own revenue mix.
 
 ## Recommendations: 90-day plan
 

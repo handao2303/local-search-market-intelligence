@@ -80,12 +80,12 @@ def headline_tiles(t, mode):
     furn = sum(r["Category"] == "Wood Furniture" for r in high)
     mix = read_csv(TABLEAU / "maps_result_quality.csv")
     gifts_la = next(float(r["Share"]) for r in mix if r["Industry"] == "Corporate Gifts"
-                    and r["Search Area"] == "Long An (old)" and r["Result Type"] == "Outside the province")
+                    and r["Search Area"] == "Long An (old)" and r["Result Type"] == "HCMC / Binh Duong")
     types = read_csv(TABLEAU / "serp_result_types.csv")
     ads = sum(int(r["Organic Results"]) for r in types if r["Type"] == "Ads")
     top_cpc = max(int(r["CPC High (VND)"] or 0) for r in kp)
     tiles = [(f"{furn} of {len(high)}", "most-searched keywords", "are furniture terms"),
-             (f"{gifts_la:.0%}", "of Maps results for gifts", "in Long An are out-of-province"),
+             (f"{gifts_la:.0%}", "of Long An gift results", "are HCMC / Binh Duong"),
              (f"{ads} ad", "across 28 Google", "result pages"),
              (f"{top_cpc / 1000:.1f}K ₫", "top cost per click", "(in lịch tết, 10–100 searches/mo)")]
     s = Svg(880, 132, t)
@@ -105,7 +105,7 @@ def opportunity(t, mode):
     dcol = "Market Search Volume (upper bound, /month)"
     s = Svg(880, 540, t)
     header(s, "Opportunity matrix: local demand vs supply gap, by industry and area",
-           "x = share of Google Maps results that are suppliers outside the searched province · "
+           "x = share of organic Google Maps results that are HCMC / Binh Duong suppliers · "
            "y = monthly searches (sum of band upper bounds)")
     L, R, T, B = 84, 840, 116, 472
     xmax, ymax = 1.0, 10000
@@ -117,7 +117,7 @@ def opportunity(t, mode):
     for v in (0, .2, .4, .6, .8, 1.0):
         s.text(X(v), B + 20, f"{v:.0%}", size=11.5, color=t["ink2"], anchor="middle")
     s.line(L, B, R, B, t["axis"])
-    s.text((L + R) / 2, B + 40, "Out-of-province share of Google Maps results (supply gap)", size=12,
+    s.text((L + R) / 2, B + 40, "HCMC / Binh Duong share of Google Maps results (supply gap)", size=12,
            color=t["ink2"], anchor="middle")
     s.add(f'<text transform="translate(26,{(T + B) / 2}) rotate(-90)" font-size="12" fill="{t["ink2"]}" '
           f'text-anchor="middle">Monthly searches</text>')
@@ -130,13 +130,13 @@ def opportunity(t, mode):
     s.text(R - 8, T + 18, "ENTER NOW", size=12, weight=700, color=t["ink"], anchor="end")
     s.text(R - 8, T + 34, "gap ≥ 60% and demand ≥ median", size=11, color=t["ink2"], anchor="end")
     s.text(X(.6) - 6, B - 8, "60% gap", size=11, color=t["ink2"], anchor="end")
-    s.text(X(.6) - 6, Y(med) - 6, f"median demand {med:,}", size=11, color=t["ink2"], anchor="end")
+    s.text(X(.27), Y(med) - 6, f"median demand {med:,}", size=11, color=t["ink2"])
 
     color = {"1": t["s1"], "2": t["s2"]}
     nudge = {("Packaging Printing", "Long An (old)"): (0, 22), ("Packaging Printing", "Tay Ninh (old)"): (0, -14),
-             ("General Printing", "Long An (old)"): (0, -14), ("Corporate Gifts", "Long An (old)"): (0, -14)}
+             ("General Printing", "Long An (old)"): (0, -14), ("General Printing", "Tay Ninh (old)"): (0, 24), ("Corporate Gifts", "Long An (old)"): (0, -14)}
     for r in rows:
-        x, y = X(float(r["Out-of-province Share"])), Y(int(r[dcol]))
+        x, y = X(float(r["HCMC-Binh Duong Share"])), Y(int(r[dcol]))
         c = color.get(r["Priority"][0], t["muted"])
         s.add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{c}" stroke="{t["surface"]}" stroke-width="2"/>')
         label = f'{SHORT[r["Industry"]]} · {AREA[r["Search Area"]]}'
@@ -158,12 +158,12 @@ def opportunity(t, mode):
 def supply_gap(t, mode):
     share = defaultdict(dict)
     for r in read_csv(TABLEAU / "maps_result_quality.csv"):
-        if r["Result Type"] == "Outside the province":
+        if r["Result Type"] == "HCMC / Binh Duong":
             share[r["Industry"]][r["Search Area"]] = float(r["Share"])
     inds = sorted(share, key=lambda i: -share[i].get("Long An (old)", 0))
     s = Svg(880, 424, t)
-    header(s, "Share of Google Maps results that are suppliers outside the searched province",
-           "Per industry, for queries ending in “… long an” and “… tây ninh”")
+    header(s, "Share of Google Maps results that are Ho Chi Minh City or Binh Duong suppliers",
+           "Per industry, organic results for queries ending in “… long an” and “… tây ninh” (sponsored pins excluded)")
     L, R, T = 170, 800, 104
     band, thick = 52, 16
     X = lambda v: L + v * (R - L)

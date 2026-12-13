@@ -11,7 +11,7 @@ Every business question is traced through the analysis requirement, the metric, 
 | AR-03 | Show seasonality per industry over 5 years, and compare Tay Ninh, Long An and Vietnam | BQ1 |
 | AR-04 | Collect published prices with a source URL for every row; separate local, national and client-owned prices | BQ2 |
 | AR-05 | Identify the most visible businesses on Google Maps per industry × area, with a transparent score | BQ3 |
-| AR-06 | Measure how many Maps results are local and relevant vs out-of-province (the **supply gap**) | BQ3, DQ |
+| AR-06 | Measure how many Maps results are local and relevant vs from Ho Chi Minh City / Binh Duong (the **supply gap**) | BQ3, DQ |
 | AR-07 | Identify who occupies Google Search page 1 (own websites, Facebook, directories, ads) | BQ3 |
 | AR-08 | Rank industry × area opportunities with a documented rule | DQ |
 | NFR-01 | Reproducible: one command rebuilds every output from the raw snapshot | — |
@@ -28,7 +28,7 @@ Every business question is traced through the analysis requirement, the metric, 
 | AR-03 | Top and rising related queries | Google Trends | `collect_trends_related` | `tableau/trends_related_queries.csv` | 2. Trends & Regions |
 | AR-04 | Price from / to (VND), unit, scope, source URL | Supplier websites, price pages, classified listings | `build_price_reference` | `tableau/price_reference_local.csv` | 7. Local Prices |
 | AR-05 | Visibility score = Σ(1/rank) ÷ queries × 100 | Google Maps | `process_maps` → `build_tableau_extracts` | `tableau/maps_top_businesses.csv` | 4. Google Maps |
-| AR-06 | Share of results: local & relevant / local off-topic / out-of-province / sponsored | Google Maps | `process_maps` → `build_tableau_extracts` | `tableau/maps_result_quality.csv` | 4. Google Maps |
+| AR-06 | Share of organic results: local & relevant / local off-topic / other half of the new province / HCMC & Binh Duong | Google Maps | `process_maps` → `build_tableau_extracts` | `tableau/maps_result_quality.csv` | 4. Google Maps |
 | AR-07 | Queries appeared, organic top-3, local pack hits, ads per domain | Google Search | `process_serp` → `build_tableau_extracts` | `tableau/serp_top_sites.csv`, `serp_result_types.csv` | 5. Google Search |
 | AR-08 | Demand (Σ upper bounds) × supply gap → priority 1–4 | AR-01 + AR-06 | `build_opportunity_matrix` | `tableau/opportunity_matrix.csv` | 9. Where to Play |
 | NFR-01 | Rebuild time, byte-identical outputs | — | `run_pipeline.py` | — | — |

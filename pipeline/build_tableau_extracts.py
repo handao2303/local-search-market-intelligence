@@ -6,7 +6,7 @@ Output: tableau/*.csv (one file per dashboard need; column names are the labels 
 import shutil
 from collections import Counter, defaultdict
 
-from common import AREAS, CFG, PLACES, PROCESSED, TABLEAU, read_csv, write_csv
+from common import AREAS, CFG, PLACES, PROCESSED, TABLEAU, maps_result_type, read_csv, write_csv
 
 FALSE_PLACE_MATCHES = CFG["places"]["false_matches"]
 # Words that do not make a phrase a brand name (used by the intent classifier below).
@@ -18,7 +18,12 @@ GENERIC_WORDS = {"cũ", "xưa", "gỗ", "nhựa", "inox", "nhôm", "đẹp", "th
 
 
 def maps_extracts() -> None:
-    """Top 5 most visible businesses per industry x area, and the local/out-of-province mix."""
+    """Top 5 most visible businesses per industry x area, and where the organic Maps results sit.
+
+    Since the July 2025 merger Tay Ninh and Long An are one province, so "outside the searched area" splits into
+    the other half of the new province (100+ km away, but the same province) and Ho Chi Minh City / Binh Duong.
+    Sponsored pins are left out so each area's bar adds up to 100% of organic results.
+    """
     grp = defaultdict(list)
     for v in read_csv(PROCESSED / "google_maps_visibility.csv"):
         grp[(v["industry"], v["search_area"])].append(v)
@@ -37,13 +42,8 @@ def maps_extracts() -> None:
     mix = defaultdict(Counter)
     for r in read_csv(PROCESSED / "google_maps_results.csv"):
         if r["sponsored"] == "Y":
-            b = "Sponsored (ad)"
-        elif r["in_search_area"] == "Y" and r["relevant"] == "Y":
-            b = "Local & relevant"
-        elif r["in_search_area"] == "Y":
-            b = "Local but off-topic"
-        else:
-            b = "Outside the province"
+            continue
+        b = maps_result_type(r)
         mix[(r["industry"], r["search_area"])][b] += 1
     rows = []
     for (ind, area), c in mix.items():

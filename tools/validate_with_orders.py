@@ -138,13 +138,14 @@ def main() -> None:
           f"{r['Revenue Share']:.0%} | {avg} |")
     P("")
     fur = next(r for r in rows if r["Industry"] == "Wood Furniture")
-    P(f"- **Confirmed:** furniture is the largest search market in the survey ({fur['Search Demand Share']:.0%} of demand) "
+    P(f"- **Consistent:** furniture is the largest search market in the survey ({fur['Search Demand Share']:.0%} of the demand index; "
+      "the index sums range upper bounds, so it also grows with the number of keywords per industry) "
       f"and it is also the client's largest revenue line ({fur['Revenue Share']:.0%} of closed revenue, "
-      f"average order {fur['Avg Closed Order VND'] / 1e6:,.1f}M VND). Ranking industries by search demand ranks them by value.")
+      f"average order {fur['Avg Closed Order VND'] / 1e6:,.1f}M VND). Search demand and revenue point the same way.")
     gifts = next((r for r in rows if r["Industry"] == "Corporate Gifts"), None)
     if gifts and gifts["Orders"] == 0:
         P(f"- **Opportunity the survey found that the order book confirms:** corporate gifts are {gifts['Search Demand Share']:.0%} "
-          "of Tay Ninh search demand (caps, pens, notebooks, branded gifts) and the client has **no** gift orders. "
+          "of the Tay Ninh demand index (caps, pens, notebooks, branded gifts) and the client has **no** gift orders. "
           "That is the largest searched category the client does not sell yet; the client already prints cups, menus and stamps "
           "for the same business buyers.")
     P(f"- **Coverage:** the surveyed industries hold {covered / rev:.0%} of closed revenue. Two product lines the client "
@@ -263,17 +264,17 @@ def main() -> None:
     P("| Check | Result |\n|---|---|")
     P(f"| Order export complete | {len(orders)} orders, {rev / 1e6:,.1f}M closed: check against the order system's statistics page |")
     P("| Survey covers what the client sells | ⚠️ yes for 5 industries; stamps and printed cups were missing and are now added |")
-    P("| Search demand points to value | ✅ furniture: largest search market and largest revenue line |")
+    P("| Search demand points to value | ✅ consistent: furniture leads both search demand and revenue |")
     inside = sum(r["Verdict"].startswith("inside") for r in prow)
     P(f"| Prices are real | {'✅' if inside >= len(prow) - 1 else '⚠️'} {inside} of {len(prow)} comparable items sell inside the survey range |")
     if gifts and gifts["Orders"] == 0:
-        P(f"| Corporate gifts | 💡 {gifts['Search Demand Share']:.0%} of search demand, 0 client orders: largest untapped line |")
-    P("| Long An gap | ✅ consistent: the client has almost no Long An orders while Long An buyers are shown out-of-province suppliers |")
+        P("| Corporate gifts | 💡 'quà tặng doanh nghiệp' is in the top search band, 0 client orders: largest untapped line |")
+    P("| Long An gap | ⏳ the client has never marketed in Long An, so few Long An orders say nothing about local supply |")
     P("| Timing | ⚠️ furniture consistent with a one-month lag; signage not; too little history |")
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
     vrows = [l.strip("|").split("|", 1) for l in md[md.index("## Verdict\n") + 1:] if l.startswith("| ")][1:]
-    status = {"✅": "Confirmed", "⚠️": "Partly", "💡": "Opportunity"}
+    status = {"✅": "Confirmed", "⚠️": "Partly", "💡": "Opportunity", "⏳": "Not testable yet"}
     out = []
     for n, (a, b) in enumerate(vrows):
         b = b.strip(" |")

@@ -10,10 +10,10 @@
 
 ## Foreword: seven things to know
 
-1. **Furniture carries search demand in Tay Ninh and Long An.** 16 keywords reach 100–1K searches a month in the merged province; 9 are furniture. *thùng carton* (cartons) is the single most searched term.
+1. **Furniture carries search demand in Tay Ninh and Long An.** 16 keywords reach 100–1K searches a month in the merged province; 9 are furniture. Google gives bands, not counts, so there is no single most searched term.
 2. **Gift and print items are small searches with the highest click value.** *in lịch tết* (~55.5K VND per click), *in sổ tay* (~50K) and *in hộp giấy* (~44.6K) get 10–100 searches a month. *in nón* (caps) gets 10–100; *in viết* (pens) only 0–10.
-3. **Paid competition is almost empty.** There is 1 ad across 28 Google result pages and 7 sponsored pins in 1,293 Maps results. Facebook pages appear on page 1 for every industry.
-4. **Long An buyers are sent to suppliers outside the province.** In Long An, 81% of Maps results for corporate gifts, 70% for signage and 61% for furniture are suppliers from outside the province.
+3. **Paid competition is almost empty.** There is 1 ad across 28 Google result pages and 14 sponsored pins from 5 businesses in 1,293 Maps results. Facebook pages appear on page 1 for every industry.
+4. **Long An buyers are sent to Ho Chi Minh City suppliers.** In Long An, 64% of organic Maps results for corporate gifts and packaging, 55% for signage and 46% for furniture are suppliers from Ho Chi Minh City or Binh Duong.
 5. **No Long An supplier publishes a price.** Tay Ninh has local prices for signboards, business cards, decals and furniture. Gift items, banners and backdrops are priced only by HCMC and Hanoi sellers.
 6. **Across the border, demand is real but not on Google.** Bavet ranks first of seven towns (95/100), Svay Rieng second (61). Each keyword gets 0–100 searches a month per border province. Printing and banners lead; caps, pens, notebooks and menus are almost never searched.
 7. **Tay Ninh is cheaper once landed in Cambodia** on 9 of 13 products (printing +40% to +141%, made-to-measure furniture +93% to +144%), if every shipment carries an ATIGA e-Form D.
@@ -87,11 +87,11 @@
 
 ## 4 · Local supply gaps
 
-> **81%** of Google Maps results for corporate gifts in Long An are suppliers from outside the province
+> **64%** of organic Google Maps results for corporate gifts in Long An are suppliers from Ho Chi Minh City or Binh Duong
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../docs/img/supply-gap-dark.svg">
-  <img alt="Share of Maps results that are out-of-province suppliers, by industry and area" src="../docs/img/supply-gap-light.svg" width="100%">
+  <img alt="Share of Maps results that are Ho Chi Minh City or Binh Duong suppliers, by industry and area" src="../docs/img/supply-gap-light.svg" width="100%">
 </picture>
 
 ## 5 · Prices
@@ -132,7 +132,7 @@ Every item in the brief has a price with a source URL. The full table is in [doc
   <img alt="Products ranked by search demand near the border" src="../docs/img/border-demand-light.svg" width="100%">
 </picture>
 
-- Printing and banner printing lead with 120–1,200 a month.
+- Printing and banner printing lead with 120–1,200 a month, but that lead comes from Tbong Khmum. In Svay Rieng (Bavet) every product keyword is 10–100, so lead there on price, not search volume.
 - Gifts, signage, furniture, packaging, uniforms and backdrops follow at 30–300.
 - Caps, notebooks and calendars get 10–110; pens and menus 0–20.
 - Khmer-script keywords return no data anywhere. Buyers are on Facebook, TikTok and Telegram.

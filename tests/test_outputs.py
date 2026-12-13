@@ -64,15 +64,15 @@ class TestOpportunityMatrix(unittest.TestCase):
         median = statistics.median({r["Industry"]: int(r[demand_col]) for r in rows}.values())
         gap_t = CFG["opportunity"]["gap_threshold"]
         for r in rows:
-            gap, demand = float(r["Out-of-province Share"]), int(r[demand_col])
+            gap, demand = float(r["HCMC-Binh Duong Share"]), int(r[demand_col])
             expected = ("1" if demand >= median else "2") if gap >= gap_t else ("3" if demand >= median else "4")
             self.assertTrue(r["Priority"].startswith(expected), r["Label"])
 
     def test_gap_matches_maps_dashboard(self):
         outside = {(r["Industry"], r["Search Area"]): float(r["Share"])
-                   for r in read_csv(TABLEAU / "maps_result_quality.csv") if r["Result Type"] == "Outside the province"}
+                   for r in read_csv(TABLEAU / "maps_result_quality.csv") if r["Result Type"] == "HCMC / Binh Duong"}
         for r in read_csv(TABLEAU / "opportunity_matrix.csv"):
-            self.assertAlmostEqual(float(r["Out-of-province Share"]),
+            self.assertAlmostEqual(float(r["HCMC-Binh Duong Share"]),
                                    outside.get((r["Industry"], r["Search Area"]), 0.0), delta=0.001)
 
 

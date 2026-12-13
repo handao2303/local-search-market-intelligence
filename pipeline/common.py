@@ -57,3 +57,13 @@ def write_csv(path: pathlib.Path, rows: list[dict], fieldnames: list[str] | None
         w.writeheader()
         w.writerows(rows)
     print(f"  wrote {path.relative_to(ROOT)} ({len(rows)} rows)")
+
+
+def maps_result_type(r: dict) -> str:
+    """Where an organic Maps result sits, seen from the searched area (shared with the opportunity matrix)."""
+    if r["in_search_area"] == "Y":
+        return "Local & relevant" if r["relevant"] == "Y" else "Local but off-topic"
+    loc = r["located_province"]
+    if loc in ("Tay Ninh (old)", "Long An (old)"):
+        return "Other half of new province"
+    return "HCMC / Binh Duong" if loc.startswith("Other") else "Unknown location"

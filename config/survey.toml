@@ -117,5 +117,5 @@ owned_domains = ["noithattayninh.vn"]
 # Opportunity matrix: transparent, rule-based prioritisation (see docs/06_decision_log.md, D-07).
 # ---------------------------------------------------------------------------------------------
 [opportunity]
-gap_threshold = 0.60          # share of Maps results that are out-of-province suppliers
+gap_threshold = 0.60          # share of organic Maps results that are HCMC / Binh Duong suppliers
 # demand threshold = median industry demand (computed), so the rule adapts to any market
