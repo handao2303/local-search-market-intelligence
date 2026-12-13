@@ -51,7 +51,13 @@ def main() -> int:
     status, data, _ = call("POST", "/auth/signin", body={"credentials": {
         "personalAccessTokenName": name, "personalAccessTokenSecret": secret, "site": {"contentUrl": SITE}}})
     if status != 200:
-        print(f"sign-in failed: HTTP {status}")
+        try:
+            err = json.loads(data).get("error", {})
+            detail = f" (Tableau error {err.get('code')}: {err.get('summary')})" if err else ""
+        except ValueError:
+            detail = ""
+        print(f"sign-in failed: HTTP {status}{detail}. Check that TABLEAU_PAT_NAME matches the token name"
+              f" and TABLEAU_PAT_SECRET is that token's secret, and that the token is not revoked or expired.")
         return 1
     cred = json.loads(data)["credentials"]
     token, site_id = cred["token"], cred["site"]["id"]
