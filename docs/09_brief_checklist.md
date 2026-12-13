@@ -40,3 +40,9 @@ Status: ✅ answered with data · ⚠️ answered with a stated limit · ❌ not
 | Cambodian prices for caps, pens, notebooks, calendars, menus | Quote-only in Cambodia | Request 3 quotes from Phnom Penh and Bavet printers |
 | 10% border cost in the landed price is an assumption | No broker quote yet | Quote from a Moc Bai customs broker |
 | Keyword Planner shows ranges, not exact volumes | The Ads account has no spend | A small test campaign unlocks exact volumes |
+
+## Checked against the client's real orders
+
+The survey was checked against the client's own order book (Oct–Dec 2026) with [`tools/validate_with_orders.py`](../tools/validate_with_orders.py). The orders and the result stay internal and git-ignored; only the method and the public keywords it added are in this repo. The check asks four questions: does the survey cover what the client sells, does the industry with the most searches also bring the most revenue, do the client's selling prices fall inside the survey price ranges, and does the client's customer geography match the supply gap the survey measured.
+
+It found two product lines the client sells that the first keyword list missed: **stamps (khắc dấu)** and **printed plastic cups**. They were searched on 13 Dec 2026 for Vietnam and Tay Ninh: [`keyword_planner_addon_2026-12-13.csv`](../data/raw/keyword_planner_addon_2026-12-13.csv). Both are small search markets in Tay Ninh (10–100 searches a month per keyword, *ly nhựa* 100–1K), so the industry ranking does not change.
