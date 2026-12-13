@@ -158,7 +158,7 @@ def zone(zid: int, name: str, x: int, y: int, w: int, h: int) -> str:
 
 def dashboard() -> str:
     title = ("<zone h='7000' id='2' type-v2='text' w='98000' x='1000' y='1000'><formatted-text>"
-             f"<run bold='true' fontsize='18'>{escape(DASH)}: is the search survey right?</run><run>Æ&#10;</run>"
+             f"<run bold='true' fontsize='18'>Survey vs Real Orders: is the search survey right?</run><run>Æ&#10;</run>"
              "<run fontcolor='#555555' fontsize='10'>The survey (Keyword Planner, Trends, Maps, price lists, Dec 2026) checked against "
              "the client's own orders, Oct–Dec 2026. Internal: contains the client's own figures.</run></formatted-text></zone>")
     n = [s[0] for s in SHEETS]

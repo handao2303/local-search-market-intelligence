@@ -26,7 +26,7 @@ API = "3.21"
 SERVER = os.environ.get("TABLEAU_SERVER", "https://prod-apsoutheast-b.online.tableau.com").rstrip("/")
 SITE = os.environ.get("TABLEAU_SITE", "handtb2303-8e96e4678b")
 WORKBOOK = os.environ.get("TABLEAU_WORKBOOK", "Search Behavior Survey - Tay Ninh & Long An")
-SKIP = [p for p in os.environ.get("TABLEAU_SKIP", "8_,9_").split(",") if p]
+SKIP = [p for p in os.environ.get("TABLEAU_SKIP", "8_,9_,11_").split(",") if p]
 MIN_PNG_BYTES = 5_000  # a rendered dashboard is far larger; an error page is a few hundred bytes
 
 

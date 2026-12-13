@@ -5,7 +5,7 @@
 Tableau Public shows every viz *and its data* to anyone, so the public copy must not carry the
 internal pages. This script:
 
-1. removes the internal dashboards (8. Our Position vs Market, 9. Where to Play), the worksheets
+1. removes the internal dashboards (8. Our Position vs Market, 9. Where to Play, 11. Survey vs Real Orders), the worksheets
    only they use, and their window entries;
 2. removes every data source no remaining worksheet uses, and its CSV inside the package;
 3. replaces each packaged CSV that has a public twin in the repo (tableau/*.csv and
@@ -27,10 +27,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DROP_DASHBOARDS = {"8. Our Position vs Market (internal)", "9. Where to Play"}
+DROP_DASHBOARDS = {"8. Our Position vs Market (internal)", "9. Where to Play", "11. Survey vs Real Orders (internal)"}
 # Text that must never reach the public copy (company name, internal page and file names).
 FORBIDDEN = [r"\bGETA\b", r"cuonggeta", r"our_funnel", r"our_share_vs_market", r"our_position_by_industry",
-             r"Our Sales Funnel", r"Our Leads vs Market", r"Our Facebook", r"inbound customers"]
+             r"Our Sales Funnel", r"Our Leads vs Market", r"Our Facebook", r"inbound customers", r"validation_", r"Real Orders"]
 
 
 def public_twins() -> dict[str, Path]:
