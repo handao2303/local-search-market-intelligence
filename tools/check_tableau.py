@@ -43,7 +43,8 @@ def call(method: str, path: str, token: str | None = None, body: dict | None = N
 
 
 def main() -> int:
-    name, secret = os.environ.get("TABLEAU_PAT_NAME"), os.environ.get("TABLEAU_PAT_SECRET")
+    name = (os.environ.get("TABLEAU_PAT_NAME") or "").strip()
+    secret = (os.environ.get("TABLEAU_PAT_SECRET") or "").strip()
     if not (name and secret):
         print("TABLEAU_PAT_NAME / TABLEAU_PAT_SECRET not set: skipping the Tableau check")
         return 0
