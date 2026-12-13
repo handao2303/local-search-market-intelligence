@@ -1,6 +1,6 @@
 # 09 · Brief checklist: every question in the manager's brief, and where it is answered
 
-The brief had two tasks. This page checks each request in them against the evidence in this repository and the Tableau report. It was re-checked on 13 Dec 2026, after the second Keyword Planner run and the move to Tableau Public.
+The brief had two tasks. This page checks each request in them against the evidence in this repository and the Tableau report. It was re-checked on 13 Dec 2026, after the second Keyword Planner run, and then tested against the client's real orders (last section).
 
 Status: ✅ answered with data · ⚠️ answered with a stated limit · ❌ not answered.
 

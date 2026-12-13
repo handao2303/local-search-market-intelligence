@@ -13,7 +13,7 @@ Public Google data only · one command to reproduce · ready to rerun for a new 
 ![Dependencies](https://img.shields.io/badge/dependencies-standard%20library%20only-brightgreen)
 ![Snapshot](https://img.shields.io/badge/data%20snapshot-12%20Dec%202026-lightgrey)
 
-[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [Dashboards](#dashboards) · [Phase 2](#phase-2--the-cambodian-border) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
+[The problem](#the-problem) · [The answer](#the-answer) · [The evidence](#the-evidence) · [Checked against real orders](#checked-against-real-orders) · [Dashboards](#dashboards) · [Phase 2](#phase-2--the-cambodian-border) · [How it was done](#how-it-was-done) · [BA artefacts](#ba-artefacts) · [Run it](#run-it)
 
 </div>
 
@@ -87,6 +87,22 @@ When Google cannot find enough relevant local businesses, it fills the list with
 
 **No supplier based in Long An publishes prices online**, so a clear price list is itself a differentiator.
 
+## Checked against real orders
+
+A survey is only useful if it describes the market the business actually sells into. So the findings were checked against the client's own order book (every order from Oct to Dec 2026, aggregated, no customer data) with [`tools/validate_with_orders.py`](tools/validate_with_orders.py). The figures stay internal; the method and its verdicts are public.
+
+| Check | Verdict |
+|---|---|
+| The order export is complete | ✅ order count and closed revenue match the order system's own statistics page |
+| Search demand points to revenue | ✅ furniture, the most searched industry, is also the client's largest revenue line |
+| The survey's prices are real | ✅ 4 of 5 products the client sold (wardrobe, light box, raised-letter board, menu book) are priced inside the survey range; laminated menu sheets sit below it, a low-end product no competitor publishes |
+| The Long An gap is real | ✅ almost none of the client's orders come from Long An, where 61–81% of Maps results are out-of-province suppliers |
+| The survey covers what the client sells | ⚠️ stamps and printed plastic cups were missing; 20 keywords were added on 13 Dec 2026 ([`keyword_planner_addon_2026-12-13.csv`](data/raw/keyword_planner_addon_2026-12-13.csv)) and do not change the ranking |
+| Orders follow the search season | ⚠️ furniture orders peak one month after the October search peak; three months of orders are a signal, not proof |
+| Searched but not yet sold | 💡 corporate gifts are 14% of search demand and not yet a client product line: the largest cross-sell opportunity |
+
+The full check is page 11 of the Tableau workbook and an internal report; both stay private ([details](docs/09_brief_checklist.md#checked-against-the-clients-real-orders)).
+
 ## Dashboards
 
 The same data, published as a Tableau workbook (8 public pages for phase 1, plus page 10 for the Cambodian border) (snapshot 12 Dec 2026). Click any page for the full-size image.
@@ -99,7 +115,7 @@ The same data, published as a Tableau workbook (8 public pages for phase 1, plus
 | [<img src="docs/img/dashboards/6_demand_ranking_timing.png" alt="Demand ranking and timing" width="100%">](docs/img/dashboards/6_demand_ranking_timing.png)<br/>**6 · Demand ranking & timing** — volume vs CPC, monthly peaks | [<img src="docs/img/dashboards/7_local_prices.png" alt="Local prices" width="100%">](docs/img/dashboards/7_local_prices.png)<br/>**7 · Local prices** — local suppliers first, national reference |
 | [<img src="docs/img/dashboards/10_cambodian_border.png" alt="Cambodian border" width="100%">](docs/img/dashboards/10_cambodian_border.png)<br/>**10 · Cambodian border (phase 2)** — town score, local suppliers, entry obstacles, price gap vs landed Tay Ninh price | |
 
-<sub>Two further pages (our position vs market, and where to play with customer overlay) use internal company data and are kept out of this public repository by design.</sub>
+<sub>Three further pages use internal company data and are kept out of this public repository by design: 8 · our position vs the market, 9 · where to play with the customer overlay, and 11 · survey vs real orders (the check above). [`tools/make_public_workbook.py`](tools/make_public_workbook.py) builds a public copy of the workbook without them and refuses to write it if any internal marker remains.</sub>
 
 ## Phase 2 · The Cambodian border
 
@@ -151,7 +167,7 @@ flowchart LR
     Q[Manager's<br/>3 questions] --> BC[Business case<br/>& scope]
     BC --> RT[Requirements &<br/>traceability]
     RT --> C{Collect}
-    C -->|browser protocol| KP[Keyword Planner<br/>53 keywords]
+    C -->|browser protocol| KP[Keyword Planner<br/>73 keywords]
     C -->|browser protocol| GM[Google Maps<br/>1,293 results]
     C -->|browser protocol| GS[Google Search<br/>28 pages]
     C -->|script| AC[Autocomplete<br/>541 phrases]
@@ -161,6 +177,8 @@ flowchart LR
     P --> M[Metrics]
     M --> O[Opportunity<br/>matrix]
     O --> D[Dashboards &<br/>90-day plan]
+    D --> V[Check against the<br/>client's orders]
+    V -.->|missing products| KP
 ```
 
 | Metric | Definition | Answers |
@@ -185,6 +203,7 @@ flowchart LR
 | 🔁 | [Replication playbook](docs/07_replicate_for_a_new_market.md) | Rerun the study for a new market |
 | 🌏 | [Phase 2: Cambodian border](docs/08_phase2_cambodia_border.md) | Seven towns ranked by a weighted score, search volume, landed-price comparison, products ranked by search demand, 13 sourced obstacles, 90-day Bavet plan |
 | ✅ | [Brief checklist](docs/09_brief_checklist.md) | Every request in the manager's brief, its answer, its evidence and the known gaps |
+| 🧾 | [Check against real orders](docs/09_brief_checklist.md#checked-against-the-clients-real-orders) | How the survey was tested against the client's order book, and the keywords it added |
 | 📰 | [Search & Demand Pulse, Dec 2026](report/search_demand_pulse_dec2026.md) | Both markets in one report, structured as a quarterly "Pulse" (foreword, key findings, chapter headlines) |
 
 ## Run it
@@ -193,9 +212,17 @@ Python 3.11+ and nothing else (standard library only).
 
 ```bash
 python run_pipeline.py              # rebuild both markets' outputs and charts from the raw snapshots (~1 s)
-python -m unittest discover tests   # 20 acceptance checks traced to the requirements
+python -m unittest discover tests   # 24 acceptance checks traced to the requirements
 python run_pipeline.py --market cambodia_border   # one market only
 python run_pipeline.py --collect    # optional: re-collect Autocomplete and Trends first (~20 min)
+```
+
+With the client's order export in `data/internal/orders/` (git-ignored), three more steps run the private overlay:
+
+```bash
+python tools/validate_with_orders.py        # survey vs orders: report/internal/validation_vs_orders.md + tableau/internal/validation_*.csv
+python tools/add_validation_dashboard.py MAIN.twbx tableau/internal/Search_Behavior_Survey_with_orders.twbx   # adds page 11 to the main workbook
+python report/internal/build_market_report.py   # internal market research PDF (vector charts), kept in report/internal/
 ```
 
 On every push, CI rebuilds all outputs from the raw snapshots, fails if any published file changes, and runs the acceptance checks.
@@ -221,6 +248,9 @@ tableau/                  dashboard-ready extracts with display column names
 docs/                     business analysis artefacts · docs/img: charts generated from the data
 tests/                    acceptance checks
 tools/check_tableau.py    daily check that every published dashboard renders
+tools/make_public_workbook.py     public copy of the workbook without the internal pages
+tools/validate_with_orders.py     survey vs the client's orders (reads git-ignored data only)
+tools/build_validation_workbook.py · tools/add_validation_dashboard.py   page 11, standalone or merged into the main workbook
 ```
 </details>
 
@@ -229,7 +259,7 @@ tools/check_tableau.py    daily check that every published dashboard renders
 
 - Only **public** information is used: Google results, published business listings and published prices. No personal data is collected.
 - Browser sources were collected manually at human pace, not scraped ([D-08](docs/06_decision_log.md)).
-- The client's internal data (customers, sales funnel, costs, margins) stays in a private overlay. `data/internal/`, `tableau/internal/` and `report/internal/` are git-ignored, and a test fails if any public extract carries internal columns ([D-06](docs/06_decision_log.md)).
+- The client's internal data (customers, orders, sales funnel, costs, margins) stays in a private overlay. Orders are exported with aggregate fields only: no customer names, phone numbers or street addresses. `data/internal/`, `tableau/internal/` and `report/internal/` are git-ignored, and a test fails if any public extract carries internal columns ([D-06](docs/06_decision_log.md)).
 </details>
 
 <details>
@@ -247,6 +277,8 @@ Each limitation, its effect and its mitigation are in [docs/03_methodology.md](d
 
 - [x] **Phase 2:** the Cambodian border market: towns ranked, obstacles listed ([docs/08](docs/08_phase2_cambodia_border.md))
 - [x] Phase 2 follow-ups: road distances, ATIGA duty rates, SEZ locations, Keyword Planner volume, Cambodian prices
+- [x] Survey checked against the client's real orders; missing products (stamps, printed cups) added to the keyword list
+- [ ] Repeat the order check after 12 months of orders to confirm the seasonality
 - [ ] Phase 2 next: broker quote for the border cost, Bavet field price check, Facebook/TikTok demand
 - [ ] Quarterly re-collection to track whether the priority-1 supply gaps close
 - [ ] Social-channel phase: Facebook and Zalo demand signals
