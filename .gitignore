@@ -18,3 +18,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local secrets (Tableau token for tools/check_tableau.py)
+.env
