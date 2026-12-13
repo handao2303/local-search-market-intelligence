@@ -119,6 +119,14 @@ def main() -> None:
                      "Revenue Share": round(a["rev"] / rev, 3) if rev else 0,
                      "Avg Closed Order VND": round(a["rev"] / a["won"]) if a["won"] else ""})
     write("validation_industry.csv", rows)
+    long = []
+    for r in rows:
+        if r["Industry"] in ("Unclassified", "Out of scope"):
+            continue
+        if r["Search Demand Share"] != "":
+            long.append({"Industry": r["Industry"], "Measure": "Searches (survey)", "Share": r["Search Demand Share"]})
+        long.append({"Industry": r["Industry"], "Measure": "Revenue (orders)", "Share": r["Revenue Share"]})
+    write("validation_industry_long.csv", long)
     covered = sum(r["Closed Revenue VND"] for r in rows if r["Search Demand Share"] != "")
     P("## 1 · Does the survey cover what the client actually sells, and does search demand point to the money?\n")
     P("| Industry | Share of Tay Ninh search demand (survey) | Orders | Closed | Closed revenue | Share of revenue | Avg closed order |")
@@ -200,7 +208,8 @@ def main() -> None:
         verdict = "inside the survey range" if s[0] <= med <= s[1] else ("below the survey range" if med < s[0] else "above the survey range")
         P(f"| {label} | {med:,.0f} {unit} (n={len(c)}) | {s[0]:,}–{s[1]:,} ({s[2]}) | **{verdict}** |")
         prow.append({"Item": label, "Client Median VND": round(med), "Client N": len(c), "Survey Low VND": s[0],
-                     "Survey High VND": s[1], "Verdict": verdict})
+                     "Survey High VND": s[1], "Verdict": verdict, "Unit": unit,
+                     "Client Price": f"{med:,.0f} (n={len(c)})", "Survey Range": f"{s[0]:,} – {s[1]:,}"})
     if prow:
         write("validation_prices.csv", prow)
     P("\n- The survey's menu range is a national reference for plastic or mounted menus; a laminated single sheet is a "
@@ -215,6 +224,7 @@ def main() -> None:
     gap = {(r["Industry"], r["Search Area"]): r for r in read(ROOT / "tableau" / "maps_result_quality.csv")}
     la_out = [float(r["Share"]) for (ind, a), r in gap.items() if a == "Long An (old)" and r["Result Type"].startswith("Out")]
     P("## 3 · Geography: does the client reach Long An, where the survey says buyers are under-served?\n")
+    write("validation_geo.csv", [{"Customer Location": k, "Orders": v} for k, v in areas.most_common()])
     P("| Customer location (old province) | Orders |\n|---|---:|")
     for k, v in areas.most_common():
         P(f"| {k} | {v} |")
@@ -231,6 +241,7 @@ def main() -> None:
     months = sorted({o["created"][:7] for o in orders})
     by_m = Counter((o["created"][:7], o["ind"]) for o in orders)
     inds = ["Wood Furniture", "Signage & Advertising", "General Printing", "Packaging Printing", "Stamps (not surveyed)"]
+    write("validation_monthly.csv", [{"Month": m, "Industry": ind, "Orders": by_m[(m, ind)]} for m in months for ind in inds])
     P("| Industry | " + " | ".join(months) + " |\n|---|" + "---:|" * len(months))
     for ind in inds:
         P(f"| {ind} | " + " | ".join(str(by_m[(m, ind)]) for m in months) + " |")
@@ -261,6 +272,14 @@ def main() -> None:
     P("| Timing | ⚠️ furniture consistent with a one-month lag; signage not; too little history |")
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
+    vrows = [l.strip("|").split("|", 1) for l in md[md.index("## Verdict\n") + 1:] if l.startswith("| ")][1:]
+    status = {"✅": "Confirmed", "⚠️": "Partly", "💡": "Opportunity"}
+    out = []
+    for n, (a, b) in enumerate(vrows):
+        b = b.strip(" |")
+        st = next((v for k, v in status.items() if b.startswith(k)), "Check")
+        out.append({"Order": n + 1, "Check": a.strip(), "Status": st, "Result": b.split(" ", 1)[1] if st != "Check" else b})
+    write("validation_verdict.csv", out)
     print(f"wrote {OUT_MD.relative_to(ROOT)} and tableau/internal/validation_*.csv")
 
 
