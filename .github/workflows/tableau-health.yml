@@ -1,0 +1,24 @@
+name: tableau-health
+
+# Every morning, and on demand: download every public dashboard of the published workbook and fail
+# (GitHub e-mails the repo owner) if any page no longer renders. Needs two repository secrets,
+# TABLEAU_PAT_NAME and TABLEAU_PAT_SECRET (a Tableau Cloud personal access token); without them
+# the job passes and only prints that the check was skipped.
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 08:00 Vietnam time
+  workflow_dispatch:
+
+jobs:
+  dashboards-render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Every dashboard renders
+        env:
+          TABLEAU_PAT_NAME: ${{ secrets.TABLEAU_PAT_NAME }}
+          TABLEAU_PAT_SECRET: ${{ secrets.TABLEAU_PAT_SECRET }}
+        run: python tools/check_tableau.py

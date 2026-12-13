@@ -192,6 +192,14 @@ python run_pipeline.py --collect    # optional: re-collect Autocomplete and Tren
 
 On every push, CI rebuilds all outputs from the raw snapshots, fails if any published file changes, and runs the acceptance checks.
 
+**Keeping the Tableau report healthy.** Every morning the `tableau-health` workflow downloads each public dashboard through the Tableau REST API ([`tools/check_tableau.py`](tools/check_tableau.py)). If any page no longer renders, for example because an uploaded CSV went missing, the workflow fails and GitHub e-mails the owner. It needs two repository secrets, `TABLEAU_PAT_NAME` and `TABLEAU_PAT_SECRET`, holding a Tableau Cloud personal access token.
+
+To refresh the data in Tableau without breaking it:
+1. Run `python run_pipeline.py`.
+2. In the workbook editor, open each changed data source's page and choose **Edit Connection**. Upload the new CSV from `tableau/` or `markets/*/tableau/` and pick **Replace and Update**.
+3. Publish in the same session. Uploaded files are lost if the editing session expires before publishing.
+4. Re-apply any sort that the replace reset, then run `python tools/check_tableau.py` or trigger the workflow by hand.
+
 <details>
 <summary><b>Repository layout</b></summary>
 
@@ -204,6 +212,7 @@ data/processed/           cleaned, one row per observation
 tableau/                  dashboard-ready extracts with display column names
 docs/                     business analysis artefacts · docs/img: charts generated from the data
 tests/                    acceptance checks
+tools/check_tableau.py    daily check that every published dashboard renders
 ```
 </details>
 
