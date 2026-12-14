@@ -220,18 +220,10 @@ hs = "4911.10"
 kh = ["Flyer A5 (offset)"]
 vn = ["A5 flyers"]
 
-[[prices.pairs]]
-name = "Corrugated carton, small (~30x20 cm)"
-unit = "USD/piece"
-hs = "4819.10"
-kh = ["Corrugated carton (RSC)|30x20x15cm"]
+["Corrugated carton (RSC)|30x20x15cm"]
 vn = ["Corrugated carton box, 3-ply|30x20x20"]
 
-[[prices.pairs]]
-name = "Corrugated carton, medium (~40x30 cm)"
-unit = "USD/piece"
-hs = "4819.10"
-kh = ["Corrugated carton (RSC)|44x29x22cm"]
+["Corrugated carton (RSC)|44x29x22cm"]
 vn = ["Corrugated carton box, 3-ply|40x30x30"]
 
 [[prices.pairs]]
