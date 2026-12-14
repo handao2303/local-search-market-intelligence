@@ -76,6 +76,13 @@ class TestOpportunityMatrix(unittest.TestCase):
                                    outside.get((r["Industry"], r["Search Area"]), 0.0), delta=0.001)
 
 
+    def test_local_gap_matches_maps_dashboard(self):
+        local = {(r["Industry"], r["Search Area"]): float(r["Share"])
+                 for r in read_csv(TABLEAU / "maps_result_quality.csv") if r["Result Type"] == "Local & relevant"}
+        for r in read_csv(TABLEAU / "opportunity_matrix.csv"):
+            self.assertAlmostEqual(float(r["Local Supply Gap"]), 1 - local.get((r["Industry"], r["Search Area"]), 0.0), delta=0.002)
+
+
 class TestConfidentiality(unittest.TestCase):
     def test_public_extracts_have_no_internal_columns(self):
         for f in TABLEAU.glob("*.csv"):

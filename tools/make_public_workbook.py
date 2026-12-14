@@ -5,9 +5,11 @@
 Tableau Public shows every viz *and its data* to anyone, so the public copy must not carry the
 internal pages. This script:
 
-1. removes the internal dashboards (8. Our Position vs Market, 9. Where to Play, 11. Survey vs Real Orders), the worksheets
+1. removes the internal dashboards (8. Our Position vs Market, 9. Where to Play, 11. Survey vs Real Orders,
+   12. Company Websites: the client's own site traffic), the worksheets
    only they use, and their window entries;
-2. removes every data source no remaining worksheet uses, and its CSV inside the package;
+2. removes every data source no remaining worksheet uses, and its CSV inside the package; page 3's price table
+   (public prices, built by the internal overlay) is renamed and moved out of Data/internal;
 3. replaces each packaged CSV that has a public twin in the repo (tableau/*.csv and
    markets/*/tableau/*.csv) with that twin, so the public copy carries exactly the anonymised data
    that is already in this public repo (for example, the client's own site is labelled
@@ -27,10 +29,19 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DROP_DASHBOARDS = {"8. Our Position vs Market (internal)", "9. Where to Play", "11. Survey vs Real Orders (internal)"}
+DROP_DASHBOARDS = {"8. Our Position vs Market (internal)", "9. Where to Play", "11. Survey vs Real Orders (internal)", "12. Company Websites"}
 # Text that must never reach the public copy (company name, internal page and file names).
 FORBIDDEN = [r"\bGETA\b", r"cuonggeta", r"our_funnel", r"our_share_vs_market", r"our_position_by_industry",
              r"Our Sales Funnel", r"Our Leads vs Market", r"Our Facebook", r"inbound customers", r"validation_", r"Real Orders"]
+
+
+# Sources built by the internal overlay whose content is public market data (page 3's price table, read from the
+# report's published-price ranges): renamed and moved out of Data/internal so the internal markers stay out.
+PUBLIC_SAFE = {"federated.validation_prices_summary": "federated.price_summary_public",
+               # captions written for the internal edition: use the public repo's wording
+               "'Own company' rows are the company's own website prices": "'Client-owned site' rows are the client's own website prices",
+               "the company does not make them": "the client does not make them"}
+MOVED = {"Data/price_summary/price_summary.csv": "Data/internal/price_summary.csv"}   # new path -> path in the source package
 
 
 def public_twins() -> dict[str, Path]:
@@ -42,6 +53,11 @@ def build(src: Path, out: Path) -> None:
     zin = zipfile.ZipFile(src)
     twb_name = next(n for n in zin.namelist() if n.endswith(".twb"))
     raw = zin.read(twb_name).decode("utf-8")
+    for old, new in PUBLIC_SAFE.items():
+        raw = raw.replace(old, new)
+    for new, old in MOVED.items():
+        d_old, f = old.rsplit("/", 1)
+        raw = raw.replace(f"directory='{d_old}' filename='{f}'", f"directory='{new.rsplit('/', 1)[0]}' filename='{f}'")
     for prefix, uri in set(re.findall(r"xmlns:([\w.-]+)='([^']+)'", raw)):
         ET.register_namespace(prefix, uri)
     root = ET.fromstring(raw)
@@ -91,12 +107,11 @@ def build(src: Path, out: Path) -> None:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zout:
         zout.writestr(twb_name, twb.encode("utf-8"))
-        for info in zin.infolist():
-            n = info.filename
-            if n == twb_name or n not in keep_files:
+        for n in sorted(keep_files):
+            if n == twb_name or MOVED.get(n, n) not in zin.namelist():
                 continue
             base = n.rsplit("/", 1)[-1]
-            data = zin.read(n)
+            data = zin.read(MOVED.get(n, n))
             if base in twins:
                 new = twins[base].read_bytes()
                 if new != data:

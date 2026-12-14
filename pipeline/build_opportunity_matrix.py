@@ -18,6 +18,9 @@ Rule (decision D-07, thresholds in config/survey.toml [opportunity]):
 If a confidential file data/internal/customers_by_industry.csv (columns: industry, customers)
 exists, the client's current customer count is added as a third dimension; it is never committed.
 
+Also reported, not used by the rule (D-11): LOCAL SUPPLY GAP = share of organic results that are not a local
+supplier in the right trade (off-topic local shops + other half of the province + HCMC/Binh Duong).
+
 Output: tableau/opportunity_matrix.csv (public) and tableau/internal/opportunity_matrix_internal.csv
 """
 import statistics
@@ -26,6 +29,7 @@ from collections import defaultdict
 from common import AREAS, CFG, INDUSTRIES, INTERNAL, PROCESSED, TABLEAU, maps_result_type, read_csv, write_csv
 
 GAP_COL = "HCMC-Binh Duong Share"
+LOCAL_GAP_COL = "Local Supply Gap"  # share of results that are NOT a local supplier in the right trade (decision D-11); informative, not used by the rule
 
 GAP = CFG["opportunity"]["gap_threshold"]
 SHORT = {"Wood Furniture": "Wood", "Packaging Printing": "Packaging", "Corporate Gifts": "Corporate",
@@ -51,13 +55,15 @@ def main() -> None:
             cpc[r["category"]] = max(cpc[r["category"]], int(r["top_of_page_bid_high_vnd"] or 0))
     median = statistics.median(demand[i["name"]] for i in INDUSTRIES)
 
-    total, outside = defaultdict(int), defaultdict(int)
+    total, outside, local_ok = defaultdict(int), defaultdict(int), defaultdict(int)
     for r in read_csv(PROCESSED / "google_maps_results.csv"):
         if r["sponsored"] == "Y":
             continue
         key = (r["industry"], r["search_area"])
         total[key] += 1
-        outside[key] += maps_result_type(r) == "HCMC / Binh Duong"  # same rule as the Maps dashboard
+        kind = maps_result_type(r)  # same rule as the Maps dashboard
+        outside[key] += kind == "HCMC / Binh Duong"
+        local_ok[key] += kind == "Local & relevant"
 
     rows = []
     for ind in INDUSTRIES:
@@ -71,6 +77,7 @@ def main() -> None:
                          "Market Search Volume (upper bound, /month)": demand[ind["name"]],
                          "Max CPC (VND)": cpc[ind["name"]],
                          GAP_COL: gap,
+                         LOCAL_GAP_COL: round(1 - local_ok[key] / total[key], 3),
                          "Priority": priority(gap, demand[ind["name"]], median)})
     rows.sort(key=lambda r: (r["Priority"], -r["Market Search Volume (upper bound, /month)"]))
     write_csv(TABLEAU / "opportunity_matrix.csv", rows)
