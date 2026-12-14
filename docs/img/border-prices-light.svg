@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="632" viewBox="0 0 880 632" role="img" aria-label="Price competitiveness of Tay Ninh goods in Cambodia" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="564" viewBox="0 0 880 564" role="img" aria-label="Price competitiveness of Tay Ninh goods in Cambodia" font-family="system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif">
 <title>Price competitiveness of Tay Ninh goods in Cambodia</title>
-<rect width="880" height="632" rx="8" fill="#ffffff"/>
+<rect width="880" height="564" rx="8" fill="#ffffff"/>
 <text x="24.0" y="34.0" font-size="17" font-weight="600" fill="#191919" text-anchor="start">Cambodian asking price vs Tay Ninh price landed in Cambodia (with e-Form D)</text>
 <text x="24.0" y="56.0" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start">Gap = Cambodian mid price / landed Vietnamese mid price - 1 · landed = 0% ATIGA duty, 10% VAT, 10% border cost</text>
-<line x1="370.0" y1="98.0" x2="370.0" y2="546.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
-<text x="370.0" y="562.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">-50%</text>
-<line x1="470.0" y1="98.0" x2="470.0" y2="546.0" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
-<text x="470.0" y="562.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">0</text>
-<line x1="542.5" y1="98.0" x2="542.5" y2="546.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
-<text x="542.5" y="562.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+50%</text>
-<line x1="615.0" y1="98.0" x2="615.0" y2="546.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
-<text x="615.0" y="562.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+100%</text>
-<line x1="687.5" y1="98.0" x2="687.5" y2="546.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
-<text x="687.5" y="562.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+150%</text>
-<line x1="760.0" y1="98.0" x2="760.0" y2="546.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
-<text x="760.0" y="562.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+200%</text>
+<line x1="370.0" y1="98.0" x2="370.0" y2="478.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="370.0" y="494.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">-50%</text>
+<line x1="470.0" y1="98.0" x2="470.0" y2="478.0" stroke="#c2c2c2" stroke-width="1" stroke-linecap="round"/>
+<text x="470.0" y="494.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">0</text>
+<line x1="542.5" y1="98.0" x2="542.5" y2="478.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="542.5" y="494.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+50%</text>
+<line x1="615.0" y1="98.0" x2="615.0" y2="478.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="615.0" y="494.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+100%</text>
+<line x1="687.5" y1="98.0" x2="687.5" y2="478.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="687.5" y="494.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+150%</text>
+<line x1="760.0" y1="98.0" x2="760.0" y2="478.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="760.0" y="494.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">+200%</text>
 <text x="820.0" y="92.0" font-size="11" font-weight="600" fill="#666666" text-anchor="middle">no Form D</text>
 <text x="238.0" y="121.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Kitchen cabinet</text>
 <text x="238.0" y="134.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Wood Furniture · USD/linear m</text>
@@ -51,36 +51,26 @@
 <path d="M470.0,314.0 h54.0 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-54.0 z" fill="#257de0"/>
 <text x="534.0" y="328.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">+40%</text>
 <text x="820.0" y="328.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">+30%</text>
-<text x="238.0" y="359.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Corrugated carton, medium (~40x30 cm)</text>
-<text x="238.0" y="372.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Packaging Printing · USD/piece</text>
-<path d="M470.0,348.0 h48.2 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-48.2 z" fill="#257de0"/>
-<text x="528.2" y="362.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">+36%</text>
-<text x="820.0" y="362.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">+27%</text>
-<text x="238.0" y="393.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Corrugated carton, small (~30x20 cm)</text>
-<text x="238.0" y="406.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Packaging Printing · USD/piece</text>
-<path d="M470.0,382.0 h23.6 a4,4 0 0 1 4,4 v10.0 a4,4 0 0 1 -4,4 h-23.6 z" fill="#257de0"/>
-<text x="503.6" y="396.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">+19%</text>
-<text x="820.0" y="396.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">+11%</text>
-<text x="238.0" y="427.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Bed 1.8 m</text>
-<text x="238.0" y="440.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Wood Furniture · USD/piece</text>
-<path d="M470.0,416.0 h-38.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h38.0 z" fill="#f47230"/>
-<text x="476.0" y="430.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-21%</text>
+<text x="238.0" y="359.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Bed 1.8 m</text>
+<text x="238.0" y="372.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Wood Furniture · USD/piece</text>
+<path d="M470.0,348.0 h-38.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h38.0 z" fill="#f47230"/>
+<text x="476.0" y="362.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-21%</text>
+<text x="820.0" y="362.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-41%</text>
+<text x="238.0" y="393.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Finished signboard (basic)</text>
+<text x="238.0" y="406.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Signage &amp; Advertising · USD/m2</text>
+<path d="M470.0,382.0 h-42.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h42.0 z" fill="#f47230"/>
+<text x="476.0" y="396.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-23%</text>
+<text x="820.0" y="396.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-33%</text>
+<text x="238.0" y="427.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Printed kraft paper bag</text>
+<text x="238.0" y="440.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Packaging Printing · USD/piece</text>
+<path d="M470.0,416.0 h-70.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h70.0 z" fill="#f47230"/>
+<text x="476.0" y="430.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-37%</text>
 <text x="820.0" y="430.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-41%</text>
-<text x="238.0" y="461.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Finished signboard (basic)</text>
-<text x="238.0" y="474.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Signage &amp; Advertising · USD/m2</text>
-<path d="M470.0,450.0 h-42.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h42.0 z" fill="#f47230"/>
-<text x="476.0" y="464.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-23%</text>
-<text x="820.0" y="464.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-33%</text>
-<text x="238.0" y="495.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Printed kraft paper bag</text>
-<text x="238.0" y="508.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Packaging Printing · USD/piece</text>
-<path d="M470.0,484.0 h-70.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h70.0 z" fill="#f47230"/>
-<text x="476.0" y="498.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-37%</text>
-<text x="820.0" y="498.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-41%</text>
-<text x="238.0" y="529.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Wooden sofa set</text>
-<text x="238.0" y="542.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Wood Furniture · USD/set</text>
-<path d="M470.0,518.0 h-102.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h102.0 z" fill="#f47230"/>
-<text x="476.0" y="532.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-53%</text>
-<text x="820.0" y="532.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-65%</text>
-<text x="24.0" y="598.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Blue = Cambodian sellers ask more (room to compete) · orange = Vietnamese goods cost more once landed · Cambodian prices are Phnom Penh listings</text>
-<text x="24.0" y="618.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Source: Khmer24, shop price lists, phase-1 Tay Ninh prices, ASEAN ATIGA schedule · 26,180 VND/USD · 12 Dec 2026</text>
+<text x="238.0" y="461.0" font-size="12.5" font-weight="600" fill="#191919" text-anchor="end">Wooden sofa set</text>
+<text x="238.0" y="474.0" font-size="10" font-weight="400" fill="#666666" text-anchor="end">Wood Furniture · USD/set</text>
+<path d="M470.0,450.0 h-102.0 a4,4 0 0 0 -4,4 v10.0 a4,4 0 0 0 4,4 h102.0 z" fill="#f47230"/>
+<text x="476.0" y="464.0" font-size="12" font-weight="600" fill="#191919" text-anchor="start">-53%</text>
+<text x="820.0" y="464.0" font-size="12" font-weight="400" fill="#666666" text-anchor="middle">-65%</text>
+<text x="24.0" y="530.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Blue = Cambodian sellers ask more (room to compete) · orange = Vietnamese goods cost more once landed · Cambodian prices are Phnom Penh listings</text>
+<text x="24.0" y="550.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start">Source: Khmer24, shop price lists, phase-1 Tay Ninh prices, ASEAN ATIGA schedule · 26,180 VND/USD · 12 Dec 2026</text>
 </svg>
