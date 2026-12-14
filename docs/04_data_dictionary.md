@@ -51,7 +51,7 @@ All CSV files are UTF-8 with a byte-order mark, so Vietnamese text opens correct
 | `serp_top_sites.csv` | Industry × area × top-6 domain | Type, Queries Appeared, Organic Top-3, Local Pack, Ads | 5. Google Search |
 | `serp_result_types.csv` | Area × domain type | Organic Results (and ads count) | 5. Google Search |
 | `price_reference_local.csv` | Published price | See processed layer | 3. Competitors & Prices · 7. Local Prices |
-| `opportunity_matrix.csv` | Industry × area | Market Search Volume (Σ upper bounds), Max CPC, HCMC-Binh Duong Share, **Priority** | 9. Where to Play |
+| `opportunity_matrix.csv` | Industry × area | Market Search Volume (Σ upper bounds), Max CPC, HCMC-Binh Duong Share, Local Supply Gap (not a local supplier in the right trade; D-11), **Priority** | 9. Where to Play |
 
 ## Glossary
 

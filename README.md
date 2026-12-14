@@ -43,7 +43,7 @@ In 2025 Vietnam merged the provinces of **Tay Ninh** and **Long An**. For a smal
 | Priority | Where | Why |
 |---|---|---|
 | 🟦 **1 · Enter now** | **Corporate gifts · Long An** | 64% of Maps results are HCMC or Binh Duong suppliers; the most valuable clicks of the study (`in lịch tết` ≈ 55.5K VND/click) |
-| 🟧 2 · Build presence | Packaging · Long An | Same 64% gap, smaller demand; `thùng carton` is in the top search band |
+| 🟧 2 · Build presence | Packaging · Long An | Same 64% gap, smaller demand. Its only top-band keyword is `thùng carton`, which the client does not make: without it, packaging has at most 500 searches a month |
 | ⬜ 3 · Differentiate, close to the line | **Furniture · Long An**, **Signage · Long An** | The largest demand (9 of the 16 most-searched keywords are furniture), with 46% and 55% of Maps results from HCMC or Binh Duong; Tay Ninh suppliers already take another 16% |
 | ⬜ 3 · Differentiate | Furniture, signage, gifts · Tay Ninh | High demand, but already served locally |
 
@@ -137,7 +137,7 @@ The same method, applied to the seven Cambodian towns opposite Tay Ninh's border
   - Sell directly and through Facebook, TikTok and Telegram.
 - **What is searched most:** printing and banner printing (120–1,200 searches a month across the three border provinces), then gifts, signage, furniture, packaging, uniforms and backdrops (30–300 each). The gift items in the brief rank last: mugs, logo caps, notebooks and calendars get 10–200; pens and menus 0–20. Caveat: the lead comes from Tbong Khmum (100–1K for printing and banner printing). In Svay Rieng, the province around Bavet, every product keyword sits in the same 10–100 band, so search cannot rank products where the company would enter first: lead there on landed-price advantage instead.
 - **Tay Ninh can win on price for printing and made-to-measure furniture.**
-  - Landed in Cambodia with an e-Form D (0% duty, 10% VAT, 10% border cost), Tay Ninh goods undercut Phnom Penh asking prices on 9 of 13 products.
+  - Landed in Cambodia with an e-Form D (0% duty, 10% VAT, 10% border cost), Tay Ninh goods undercut Phnom Penh asking prices on 7 of 11 products (cartons left out: the client does not make them).
   - Wins: banners +141%, flyers +114%, kitchen cabinets +144%, wardrobes +93%.
   - Losses: beds, sofa sets, finished signboards and paper bags.
 - **Main obstacles:**

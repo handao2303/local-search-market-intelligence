@@ -7,12 +7,11 @@
 - The Tbong Khmum towns (Memot, Trapeang Phlong, Suong) and Kampong Cham are a second wave.
 - **Google Search is not where this demand lives.** Not one of the 105 "service + town" probes returned a genuine Autocomplete suggestion, in Khmer, English or Vietnamese. Keyword Planner puts every keyword at 10–100 searches a month per border province, and has no data at all for Khmer-script keywords. Sales have to be direct, through factories and shops, and run on Facebook, TikTok and Messenger/Telegram.
 - **What people search most (ranked, section 2):** printing and banner printing lead with 120–1,200 searches a month across the three border provinces. General gifts, signage, furniture, packaging, uniforms and backdrops follow at 30–300 each. The corporate-gift items in the brief rank last: mugs 20–200, caps and notebooks 10–110, calendars 10–100, pens and menus 0–20. Caveat: the lead comes from Tbong Khmum (100–1K for printing and banner printing). In Svay Rieng, the province around Bavet, every product keyword sits in the same 10–100 band, so search cannot rank products where the company would enter first: lead there on landed-price advantage instead.
-- **What to sell (prices, section 4):** Tay Ninh goods landed in Cambodia with an e-Form D undercut Cambodian asking prices on **9 of 13 products**.
+- **What to sell (prices, section 4):** Tay Ninh goods landed in Cambodia with an e-Form D undercut Cambodian asking prices on **7 of 11 products** (cartons left out on 14 Dec 2026: the client does not make them).
   - Printing wins by +40% to +141%: banners, decals, flyers, business cards.
   - Made-to-measure furniture wins too: kitchen cabinets +144%, wardrobes +93%.
-  - Cartons are only marginal (+19% to +36%).
   - Beds, sofa sets, finished signboards and paper bags lose: Cambodian sellers are already cheaper.
-- **Product order for the border:** printing, then made-to-measure furniture, then cartons for SEZ factories. Signage only as printed parts, not finished boards. Corporate gifts are weakest.
+- **Product order for the border:** printing, then made-to-measure furniture. Signage only as printed parts, not finished boards. Corporate gifts are weakest.
 
 Data snapshot: 12 Dec 2026. Tableau page **10. Cambodian Border** shows the town score, the local suppliers, the price gaps and the obstacles, built from [`markets/cambodia_border/tableau/`](../markets/cambodia_border/tableau/). Every number below is reproduced by `python run_pipeline.py --market cambodia_border` from the files in [`markets/cambodia_border/`](../markets/cambodia_border/).
 
@@ -143,8 +142,6 @@ The same products were matched with the Phase 1 Tay Ninh and southern Vietnam pr
 | Indoor decal / sticker print | per m² | 4.8 – 15 | 4.85 | +104% | +91% | Competitive |
 | Wardrobe | per piece | 155 – 450 | 157 | +93% | +43% | Competitive |
 | Business cards | per box of 100 | 2 – 8 | 3.58 | +40% | +30% | Competitive |
-| Carton, ~40×30 cm | per piece | 0.47 | 0.35 | +36% | +27% | Competitive |
-| Carton, ~30×20 cm | per piece | 0.22 | 0.18 | +19% | +11% | Marginal |
 | Bed 1.8 m | per piece | 120 – 289 | 258 | −21% | −41% | Not competitive |
 | Finished signboard (basic) | per m² | 15 | 19.4 | −23% | −33% | Not competitive |
 | Printed kraft paper bag | per piece | 0.13 – 0.20 | 0.26 | −37% | −41% | Not competitive |
@@ -158,7 +155,7 @@ Reading the table:
   - Kitchen cabinets and wardrobes win by a wide margin.
   - Beds and sofa sets lose. Phnom Penh shops already sell *Vietnamese rubberwood* sofa sets for USD 330, so Vietnamese furniture is already in the market through importers.
   - Without e-Form D the 35% MFN duty halves the furniture margin, so Form D is not optional.
-- **Cartons are tight.** Hyundai Packaging's Phnom Penh stock cartons are only 11–36% above landed Tay Ninh prices. Win on printed, short-run cartons, not plain stock boxes. Do not sell paper bags.
+- **Cartons are out of scope** (the client does not make them; they were only 11–36% cheaper landed anyway). Do not sell paper bags either.
 - **Finished signboards lose** to Phnom Penh's USD 15/m² "production" rate. Sell printed faces and decals to local sign installers instead (which also avoids the 14% withholding on installation, O3).
 
 Limits of this comparison:
@@ -223,9 +220,9 @@ Full list, with evidence, mitigation and a source URL per row: [`obstacles.csv`]
 2. **Weeks 2–4: build the presence.**
    - Khmer/English Facebook page and Telegram channel.
    - Google Business Profile at a Bavet pick-up point.
-   - USD price list in Khmer and Chinese for the products that win on price in section 4: banners, decals, flyers, business cards, kitchen cabinets, wardrobes and printed cartons.
+   - USD price list in Khmer and Chinese for the products that win on price in section 4: banners, decals, flyers, business cards, kitchen cabinets and wardrobes.
 3. **Weeks 4–12: sell directly.**
-   - Visit the purchasing offices of 20 Bavet SEZ factories (cartons, labels, safety signage, uniforms).
+   - Visit the purchasing offices of 20 Bavet SEZ factories (labels, safety signage, printed matter, office fit-out).
    - Visit 30 retail shops (signboards, furniture).
    - **KPIs:** 20 qualified leads, 5 quotes accepted, first repeat order by day 90.
 4. **Decision gate at day 90.** Continue to wave 2 if at least 3 paying Bavet customers place repeat orders. Register a Cambodian entity only if installation revenue makes the 14% withholding costly.

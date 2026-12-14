@@ -12,7 +12,7 @@ Search demand in the merged Tay Ninh province is led by **furniture**: 9 of the 
 
 **1. Furniture carries the demand.**
 - 16 keywords reach 100–1K searches/month in the new province. 9 of them are furniture: `nội thất long an`, `tủ bếp`, `nội thất tây ninh`, `đồ gỗ`, `nội thất`, `tủ quần áo`, `thiết kế nội thất`, `thi công nội thất`, `giường gỗ`.
-- 16 keywords share the top band (100–1K a month), `thùng carton` (B2B packaging) among them. Google gives bands, not counts, so the order inside the band is not a ranking.
+- 16 keywords share the top band (100–1K a month), `thùng carton` (B2B packaging) among them. The client does not make cartons, so for the client packaging demand is at most 500 searches a month (5 keywords at 10–100). Google gives bands, not counts, so the order inside the band is not a ranking.
 - `nội thất long an` ranks #3 with **low** advertiser competition.
 
 **2. Specific print jobs are small searches with the highest click value.**
