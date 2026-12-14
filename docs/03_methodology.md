@@ -62,5 +62,5 @@ A business ranked #1 on every query of its industry scores 100. One ranked #2 on
 | Province-level Trends data is sparse | Many B2B print keywords return "no data" | Report this as a finding (low volume); use national Trends for seasonality shape |
 | Maps and Search are a one-day snapshot from one location | Rankings move; a searcher in Long An may see slightly different results | Re-collect quarterly with the same protocol; compare snapshots |
 | Coordinate-based province border is approximate | Businesses within ~2 km of the border may be misassigned | Sensitivity checked: shifting the line ±0.02° (~2 km) changes any supply-gap share by at most 0.9 percentage points |
-| List prices ≠ transaction prices; no Long An supplier publishes prices | Price benchmark is mainly Tay Ninh and national | Plan mystery-shopping calls (3–5 suppliers per item) |
+| List prices ≠ transaction prices; only one Long An supplier publishes prices (signage) | Price benchmark is mainly Tay Ninh and national | Plan mystery-shopping calls (3–5 suppliers per item) |
 | Facebook and Zalo not covered | Under-states the role of social channels, which appear on page 1 for every industry | Separate phase |

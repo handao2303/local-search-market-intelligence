@@ -88,7 +88,7 @@ When Google cannot find enough relevant local businesses, it fills the list with
 - Hiflex signboards cost 250–350K VND/m² locally, against 550–750K from Ho Chi Minh City sellers targeting Long An.
 - Aluminium signboards with raised letters cost 1.0–3.5M VND/m².
 
-**No supplier based in Long An publishes prices online**, so a clear price list is itself a differentiator.
+**Only one Long An supplier found online publishes prices** (Tài Quảng Cáo, Tân An: signage), so a clear price list is still a differentiator.
 
 ## Checked against real orders
 

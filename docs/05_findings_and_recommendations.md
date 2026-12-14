@@ -67,7 +67,7 @@ Every item named in the brief, with the local Tay Ninh price where one is publis
 
 The client's own catalogue prices are kept in the file, labelled "Client-owned site", and excluded from the benchmark.
 
-**No supplier based in Long An publishes prices online.** Prices there are given only by phone or chat. Publishing a clear price list is in itself a differentiator.
+**Only one Long An supplier found online publishes prices** (Tài Quảng Cáo in Tân An, signage only). The rest give prices only by phone or chat. Publishing a clear price list is in itself a differentiator.
 
 ## BQ3 · Which businesses does Google return?
 
