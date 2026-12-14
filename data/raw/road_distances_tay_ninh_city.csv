@@ -1,0 +1,8 @@
+origin,town,lat,lon,road_km,drive_minutes,collected_date,source
+Tay Ninh city,Go Dau,11.0900,106.2600,34.8,32,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
+Tay Ninh city,Trang Bang,11.0300,106.3600,48.0,42,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
+Tay Ninh city,Moc Bai gate,11.0768,106.1752,31.7,35,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
+Tay Ninh city,Duc Hoa,10.8600,106.4200,70.2,65,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
+Tay Ninh city,Ben Luc,10.6400,106.4800,96.7,87,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
+Tay Ninh city,Tan An,10.5354,106.4135,111.4,99,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
+Tay Ninh city,HCMC,10.7769,106.7009,97.1,86,2026-12-14,"OSRM demo router (router.project-osrm.org), OpenStreetMap, car profile, free-flow (no traffic)"
